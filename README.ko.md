@@ -1,8 +1,8 @@
-# Wiki Knowledge Agent
+# Ywiky
 
 > ## 🧠 에이전트는 잊습니다. 위키는 잊지 않습니다.
 >
-> **Wiki Knowledge Agent**는 채팅에 붙여넣은 텍스트/링크를 **검증·번역·검색 가능한 위키 지식 베이스**로 바꿔주는 스킬입니다 — 어떤 에이전트에도 붙일 수 있는 영구 기억. Claude Code, Codex, Cursor, Hermes 어디서든 **외부 의존성 없이** 동작합니다.
+> **Ywiky**는 채팅에 붙여넣은 텍스트/링크를 **검증·번역·검색 가능한 위키 지식 베이스**로 바꿔주는 스킬입니다 — 어떤 에이전트에도 붙일 수 있는 영구 기억. Claude Code, Codex, Cursor, Hermes 어디서든 **외부 의존성 없이** 동작합니다.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
@@ -51,10 +51,10 @@ OpenHuman 같은 거대 하네스는 이 문제를 위해 전체 앱을 만듭�
 
 ```bash
 # 1. 클론
-git clone https://github.com/atukunare/wiki-knowledge-agent.git
+git clone https://github.com/atukunare/Ywiky.git
 
 # 2. 온보딩 (4문항 — 기본값으로 충분)
-cd wiki-knowledge-agent
+cd Ywiky
 python3 scripts/onboarding.py
 
 # 3. 사용 — 채팅에 링크/텍스트 붙여넣고 "저장해줘"
@@ -64,10 +64,10 @@ python3 scripts/onboarding.py
 
 | 에이전트 | 설치 위치 | 비고 |
 |---------|-----------|------|
-| **Claude Code** | `~/.claude/skills/wiki-knowledge-agent/` | 세션 시작 시 자동 인식 |
-| **Hermes** | `~/.hermes/profiles/<프로필>/skills/note-taking/wiki-knowledge-agent/` | **다음 세션부터** 인식 |
+| **Claude Code** | `~/.claude/skills/Ywiky/` | 세션 시작 시 자동 인식 |
+| **Hermes** | `~/.hermes/profiles/<프로필>/skills/note-taking/Ywiky/` | **다음 세션부터** 인식 |
 | **Codex CLI** | 스킬 폴더를 `~/.codex/`에 복사 + `AGENTS.md`에 규칙 추가 | Codex는 스킬 폴더를 자동 스캔하지 않을 수 있음 — AGENTS.md에서 참조 필요 |
-| **Cursor** | `~/.cursor/skills/wiki-knowledge-agent/` (또는 프로젝트 `.cursor/rules`) | Cursor 버전별 스킬 폴더 경로 확인 |
+| **Cursor** | `~/.cursor/skills/Ywiky/` (또는 프로젝트 `.cursor/rules`) | Cursor 버전별 스킬 폴더 경로 확인 |
 
 ### 문제 해결 — "에이전트가 이 스킬 없다고 해요"
 
@@ -76,9 +76,9 @@ python3 scripts/onboarding.py
   ```markdown
   ## 위키 저장
   사용자가 링크/텍스트 저장을 요청하면
-  ~/.codex/skills/wiki-knowledge-agent/SKILL.md 의 wiki-knowledge-agent 스킬을 사용한다.
+  ~/.codex/skills/Ywiky/SKILL.md 의 Ywiky 스킬을 사용한다.
   ```
-- **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`wiki-knowledge-agent`)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/wiki-knowledge-agent/config.yaml` 생성 여부를 확인하세요.
+- **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`Ywiky`)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/Ywiky/config.yaml` 생성 여부를 확인하세요.
 - 스크립트는 에이전트가 찾지 못해도 터미널에서 직접 실행할 수 있습니다: `python3 scripts/ingest.py --verify <url>` — *분류/번역* 단계만 SKILL.md를 읽은 LLM이 필요합니다.
 
 ## 사용법
@@ -126,7 +126,9 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 
 ## 설정
 
-`~/.config/wiki-knowledge-agent/config.yaml` (`WIKI_AGENT_CONFIG` 환경변수로 오버라이드).
+`~/.config/Ywiky/config.yaml` (`WIKI_AGENT_CONFIG` 환경변수로 오버라이드).
+
+`wiki-knowledge-agent`에서 올라오는 경우: `~/.config/Ywiky/config.yaml`이 없으면 스크립트가 기존 `~/.config/wiki-knowledge-agent/config.yaml`을 자동으로 읽습니다. 원할 때 복사하거나 온보딩을 다시 실행하면 됩니다.
 
 전체 레퍼런스: [`templates/config.example.yaml`](templates/config.example.yaml)
 
@@ -158,8 +160,8 @@ alert_on:
 
 ## 커뮤니티
 
-- 버그 신고 / 기능 요청: [Issues](https://github.com/atukunare/wiki-knowledge-agent/issues)
-- 토론: [GitHub Discussions](https://github.com/atukunare/wiki-knowledge-agent/discussions)
+- 버그 신고 / 기능 요청: [Issues](https://github.com/atukunare/Ywiky/issues)
+- 토론: [GitHub Discussions](https://github.com/atukunare/Ywiky/discussions)
 - 기여: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## Grok Bot (X) — 커뮤니티 템플릿

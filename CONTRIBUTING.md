@@ -1,4 +1,4 @@
-# Contributing to Wiki Knowledge Agent
+# Contributing to Ywiky
 
 Thanks for considering a contribution! This project is intentionally **small and lightweight** — please keep that spirit in mind.
 

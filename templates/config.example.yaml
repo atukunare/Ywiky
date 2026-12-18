@@ -1,4 +1,4 @@
-# wiki-knowledge-agent — full config reference
+# Ywiky — full config reference
 
 # Wiki root where all knowledge/alerts live
 wiki_root: "~/wiki"

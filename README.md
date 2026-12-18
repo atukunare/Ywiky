@@ -1,4 +1,4 @@
-# Wiki Knowledge Agent
+# Ywiky
 
 **🌐 [한국어 문서 (Korean README)](README.ko.md)**
 
@@ -7,7 +7,7 @@
 >
 > 
 >
-> **Wiki Knowledge Agent** turns chat-pasted text and links into a **verified, translated, searchable** wiki knowledge base — a persistent brain for any agent. Works on Claude Code, Codex, Cursor, and Hermes with **zero external dependencies**.
+> **Ywiky** turns chat-pasted text and links into a **verified, translated, searchable** wiki knowledge base — a persistent brain for any agent. Works on Claude Code, Codex, Cursor, and Hermes with **zero external dependencies**.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
@@ -57,10 +57,10 @@ The save never waits on the feedback — the note is stored instantly, the offer
 
 ```bash
 # 1. Clone
-git clone https://github.com/atukunare/wiki-knowledge-agent.git
+git clone https://github.com/atukunare/Ywiky.git
 
 # 2. Onboarding (4 questions, defaults are fine)
-cd wiki-knowledge-agent
+cd Ywiky
 python3 scripts/onboarding.py
 
 # 3. Use it — paste any link/text into chat and say "save this"
@@ -70,10 +70,10 @@ python3 scripts/onboarding.py
 
 | Agent | Install location | Notes |
 |-------|------------------|-------|
-| **Claude Code** | `~/.claude/skills/wiki-knowledge-agent/` | Auto-detected on session start |
-| **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/wiki-knowledge-agent/` | Recognized from the *next* session |
+| **Claude Code** | `~/.claude/skills/Ywiky/` | Auto-detected on session start |
+| **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/Ywiky/` | Recognized from the *next* session |
 | **Codex CLI** | Add a rule to your `AGENTS.md` pointing at the skill, plus copy the folder under `~/.codex/` | Codex may not auto-scan skill folders — reference it in AGENTS.md |
-| **Cursor** | `~/.cursor/skills/wiki-knowledge-agent/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
+| **Cursor** | `~/.cursor/skills/Ywiky/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
 
 ### Troubleshooting — "the agent says it doesn't have this skill"
 
@@ -81,10 +81,10 @@ python3 scripts/onboarding.py
 - **Codex CLI**: it does not auto-scan skill folders in all versions. Add a line to `AGENTS.md`:
   ```markdown
   ## Wiki saves
-  Use the wiki-knowledge-agent skill at ~/.codex/skills/wiki-knowledge-agent/SKILL.md
+  Use the Ywiky skill at ~/.codex/skills/Ywiky/SKILL.md
   when the user asks to save/archive a link or text.
   ```
-- **Still not found?** Check the folder name matches the skill name (`wiki-knowledge-agent`), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/wiki-knowledge-agent/config.yaml` exists.
+- **Still not found?** Check the folder name matches the skill name (`Ywiky`), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
 - The scripts themselves don't need the agent to find them — you can also call `python3 scripts/ingest.py --verify <url>` directly from a terminal; only the *classification/translation* step requires an LLM that has read SKILL.md.
 
 ## Usage
@@ -132,7 +132,9 @@ python3 scripts/ingest.py --alerts --clear    # archive
 
 ## Configuration
 
-`~/.config/wiki-knowledge-agent/config.yaml` (override with `WIKI_AGENT_CONFIG`).
+`~/.config/Ywiky/config.yaml` (override with `WIKI_AGENT_CONFIG`).
+
+Upgrading from `wiki-knowledge-agent`? Nothing breaks: while `~/.config/Ywiky/config.yaml` does not exist, the scripts read the legacy `~/.config/wiki-knowledge-agent/config.yaml` automatically. Copy it over (or just re-run onboarding) whenever you like.
 
 Full reference: [`templates/config.example.yaml`](templates/config.example.yaml)
 
@@ -163,8 +165,8 @@ alert_on:
 
 ## Community
 
-- Report bugs / request features: [Issues](https://github.com/atukunare/wiki-knowledge-agent/issues)
-- Discussions: [GitHub Discussions](https://github.com/atukunare/wiki-knowledge-agent/discussions)
+- Report bugs / request features: [Issues](https://github.com/atukunare/Ywiky/issues)
+- Discussions: [GitHub Discussions](https://github.com/atukunare/Ywiky/discussions)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## Grok Bot (X) — community template

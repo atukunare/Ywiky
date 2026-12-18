@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-wiki-knowledge-agent — onboarding wizard
+Ywiky — onboarding wizard
 
-Creates ~/.config/wiki-knowledge-agent/config.yaml interactively.
+Creates ~/.config/Ywiky/config.yaml interactively.
 Questions:
   1. Wiki root path
   2. Input channels (any / specific list; default = current chat)
@@ -15,11 +15,12 @@ Usage:
 import os
 import sys
 import pathlib
-import yaml  # optional; falls back to a simple writer if missing
 
 CONFIG_ENV = "WIKI_AGENT_CONFIG"
-DEFAULT_CONFIG_DIR = pathlib.Path.home() / ".config" / "wiki-knowledge-agent"
+DEFAULT_CONFIG_DIR = pathlib.Path.home() / ".config" / "Ywiky"
+LEGACY_CONFIG_DIR = pathlib.Path.home() / ".config" / "wiki-knowledge-agent"
 DEFAULT_CONFIG = pathlib.Path(os.environ.get(CONFIG_ENV, DEFAULT_CONFIG_DIR / "config.yaml"))
+LEGACY_CONFIG = LEGACY_CONFIG_DIR / "config.yaml"
 
 KNOWN_PLATFORMS = ["discord", "slack", "weixin", "telegram", "whatsapp", "cli", "web"]
 
@@ -77,7 +78,7 @@ def yaml_scalar(v) -> str:
 
 def main() -> None:
     print("=" * 60)
-    print(" wiki-knowledge-agent — onboarding")
+    print(" Ywiky — onboarding")
     print(" Creates a config file. Defaults are shown in [brackets].")
     print(" Press Enter to accept a default.")
     print("=" * 60)
@@ -124,6 +125,9 @@ def main() -> None:
             "interest": False,
         },
     }
+
+    if LEGACY_CONFIG.exists() and not DEFAULT_CONFIG.exists() and not os.environ.get(CONFIG_ENV):
+        print(f"\n(기존 설정 발견: {LEGACY_CONFIG} — 새 위치에 저장합니다. 기존 파일은 그대로 둡니다.)")
 
     write_config_yaml(DEFAULT_CONFIG, config)
 

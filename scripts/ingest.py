@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-wiki-knowledge-agent — ingest CLI
+Ywiky — ingest CLI
 
 Fetch/verify links, save structured notes, manage the local alert queue.
 Pure stdlib (curl invoked via subprocess for link checks).
@@ -23,11 +23,22 @@ import sys
 import urllib.parse
 
 CONFIG_ENV = "WIKI_AGENT_CONFIG"
-DEFAULT_CONFIG = pathlib.Path.home() / ".config" / "wiki-knowledge-agent" / "config.yaml"
+DEFAULT_CONFIG = pathlib.Path.home() / ".config" / "Ywiky" / "config.yaml"
+LEGACY_CONFIG = pathlib.Path.home() / ".config" / "wiki-knowledge-agent" / "config.yaml"
+
+
+def config_path() -> pathlib.Path:
+    """Env override, else the Ywiky config, else the pre-rename location."""
+    env = os.environ.get(CONFIG_ENV)
+    if env:
+        return pathlib.Path(env)
+    if DEFAULT_CONFIG.exists() or not LEGACY_CONFIG.exists():
+        return DEFAULT_CONFIG
+    return LEGACY_CONFIG
 
 
 def load_config() -> dict:
-    path = pathlib.Path(os.environ.get(CONFIG_ENV, DEFAULT_CONFIG))
+    path = config_path()
     if not path.exists():
         return {}
     try:
@@ -169,6 +180,7 @@ def status(config: dict) -> None:
     root = wiki_root(config)
     inbox = root / "knowledge" / "inbox"
     alerts_q = root / "alerts" / "notifications.md"
+    print(f"config file        : {config_path()}")
     print(f"wiki_root          : {root}")
     print(f"input sources      : {(config.get('input') or {}).get('sources', ['any'])}")
     print(f"target language    : {config.get('target_language', 'ko')}")
@@ -177,7 +189,7 @@ def status(config: dict) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="wiki-knowledge-agent ingest CLI")
+    parser = argparse.ArgumentParser(description="Ywiky ingest CLI")
     parser.add_argument("--verify", metavar="URL", help="verify a URL with curl")
     parser.add_argument("--verify-content", metavar="FILE", help="verify pasted text file (content check)")
     parser.add_argument("--save", metavar="NOTE.md", help="save a prepared note to the inbox")

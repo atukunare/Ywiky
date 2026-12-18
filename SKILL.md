@@ -1,5 +1,5 @@
 ---
-name: wiki-knowledge-agent
+name: Ywiky
 description: "Turn chat-pasted text/links into a verified, translated, searchable wiki knowledge base. When a user pastes a link or text (in ANY channel — Discord, Slack, CLI, etc.), fetch+verify it, classify it (useful vs ad), translate+summarize it into the target language, save it to the wiki, and optionally alert on time-sensitive information. Also acts as a RAG channel: agents search the wiki for prior knowledge. Use whenever the user pastes content for archiving, asks to save a link/bookmark, asks '알림 있어?', 'any alerts?', or asks the agent to look up knowledge saved in the wiki."
 category: note-taking
 triggers:
@@ -34,7 +34,7 @@ triggers:
   - "알림 확인"
 ---
 
-# Wiki Knowledge Agent
+# Ywiky
 
 Turn chat-pasted text/links into a **verified, translated, searchable** wiki knowledge base. Works on any agent platform (Hermes, Claude Code, Codex, Cursor) with zero external dependencies beyond `curl` + Python stdlib.
 
@@ -56,7 +56,8 @@ Turn chat-pasted text/links into a **verified, translated, searchable** wiki kno
 
 ## Configuration
 
-Config file: `~/.config/wiki-knowledge-agent/config.yaml` (default), overridable via `WIKI_AGENT_CONFIG` env var.
+Config file: `~/.config/Ywiky/config.yaml` (default), overridable via `WIKI_AGENT_CONFIG` env var.
+If the new path is missing, the scripts fall back to the legacy `~/.config/wiki-knowledge-agent/config.yaml` (pre-rename installs keep working).
 
 Run onboarding to create it interactively:
 
