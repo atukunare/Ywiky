@@ -168,6 +168,12 @@ python3 scripts/ingest.py --notify "API key expiring 2026-09-01" --category secu
 python3 scripts/ingest.py --alerts
 ```
 
+## Project reporting (opt-in)
+
+Use [the project report template](templates/project-report.md) when the user asks to report work or add a work report to an existing project note. This is separate from link/text capture above. Do not run the default inbox saver for project reports.
+
+Without verified local write access, return a Markdown report, not a claim that it has been saved. A user-authorized Control Tower thread is an optional place to submit the report, not authority to edit the wiki. When acting as the local editor, add only new information to the explicitly identified project note after user approval (or the user's direct instruction to update that note). If the destination is ambiguous, return a proposed entry and ask which note to use.
+
 ## RAG Usage (agents searching the wiki)
 
 - Search knowledge: `search_files(pattern=..., path=<wiki_root>/knowledge)`

@@ -169,6 +169,14 @@ alert_on:
 - Discussions: [GitHub Discussions](https://github.com/atukunare/Ywiky/discussions)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
+## Project reporting for any agent
+
+Use the [copy-and-paste project report template](templates/project-report.md) when an agent finishes a piece of work and you want its verified results in an **existing project note**, not a new inbox entry for each task.
+
+- **Reporting agents (e.g. Piickle/Pickle, Muse, Claude Duet):** Paste the template into a conversation or an instruction field you control. Ask for a Markdown report you can copy, or have the agent post it to the existing project thread in your own Control Tower if you have authorized that destination and its access is available.
+- **Local wiki editors (e.g. Codex, Claude Code, or Codexdot when connected):** Pass the report to the agent that can actually edit your local wiki. Tell it which project note to update. It compares the report to existing entries and adds only what is new. If Codexdot cannot access your files, have it prepare the edit for your local editor.
+- **No Control Tower required:** Copy the report directly to your local wiki editor. If you do use a Control Tower, approve wiki inclusion there first, then hand the approved report to the local editor. If your agent can take a text prompt, start with the copy-and-paste workflow; the examples are not claims of native integrations. This template does not install a connector, grant file access, or send any report automatically.
+
 ## Grok Bot (X) — community template
 
 Want this skill as an X-based AI teammate? A community Grok Bot template called **Ywiky** follows the same procedure (verify → label ad/useful → one-line context → summarize → save):
