@@ -56,11 +56,11 @@ The save never waits on the feedback — the note is stored instantly, the offer
 ## Quickstart
 
 ```bash
-# 1. Clone
-git clone https://github.com/atukunare/Ywiky.git
+# 1. Clone — the folder name matches the skill name in SKILL.md (lowercase ywiky)
+git clone https://github.com/atukunare/Ywiky.git ywiky
 
 # 2. Onboarding (4 questions, defaults are fine)
-cd Ywiky
+cd ywiky
 python3 scripts/onboarding.py
 
 # 3. Use it — paste any link/text into chat and say "save this"
@@ -70,10 +70,12 @@ python3 scripts/onboarding.py
 
 | Agent | Install location | Notes |
 |-------|------------------|-------|
-| **Claude Code** | `~/.claude/skills/Ywiky/` | Auto-detected on session start |
-| **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/Ywiky/` | Recognized from the *next* session |
+| **Claude Code** | `~/.claude/skills/ywiky/` | Auto-detected on session start |
+| **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/ywiky/` | Recognized from the *next* session |
 | **Codex CLI** | Add a rule to your `AGENTS.md` pointing at the skill, plus copy the folder under `~/.codex/` | Codex may not auto-scan skill folders — reference it in AGENTS.md |
-| **Cursor** | `~/.cursor/skills/Ywiky/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
+| **Cursor** | `~/.cursor/skills/ywiky/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
+
+The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.md` (Agent Skills spec: the folder name must equal the skill name). **Ywiky** stays the display name, and the config path `~/.config/Ywiky/config.yaml` is unchanged.
 
 ### Troubleshooting — "the agent says it doesn't have this skill"
 
@@ -81,10 +83,10 @@ python3 scripts/onboarding.py
 - **Codex CLI**: it does not auto-scan skill folders in all versions. Add a line to `AGENTS.md`:
   ```markdown
   ## Wiki saves
-  Use the Ywiky skill at ~/.codex/skills/Ywiky/SKILL.md
+  Use the Ywiky skill at ~/.codex/skills/ywiky/SKILL.md
   when the user asks to save/archive a link or text.
   ```
-- **Still not found?** Check the folder name matches the skill name (`Ywiky`), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
+- **Still not found?** Check the folder name matches the skill name (`ywiky`, lowercase), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
 - The scripts themselves don't need the agent to find them — you can also call `python3 scripts/ingest.py --verify <url>` directly from a terminal; only the *classification/translation* step requires an LLM that has read SKILL.md.
 
 ## Usage
@@ -185,6 +187,23 @@ Want this skill as an X-based AI teammate? A community Grok Bot template called 
 - **How to use:** install Grok Bot (desktop/iOS), open the link, click "Add to Grok Bot", then paste links/text into the chat.
 
 > Note: Grok Bot is a remote X agent — it keeps its own memory space and can't read your local `~/wiki` files. For a local-file wiki, use the skill folder install above. To make your own bot, create one in the Grok Bot app and paste the procedure from [SKILL.md](SKILL.md) into its description.
+
+## Agentyr — multi-agent wiki memory
+
+[Agentyr](https://github.com/atukunare/agentyr) is a self-hostable control tower for running several AI agents from one board (notices, tasks, meetings, files, and a server-side wiki archive). Ywiky is the other half of that pair: shared, long-term **Markdown wiki memory** that any agent on the same machine can search.
+
+| Layer | Lives in | Holds |
+|-------|----------|-------|
+| **Agentyr** — shared board | Server (SQLite + uploads folder) | Approvals, assignments, meeting decisions, per-project threads |
+| **Ywiky** — long-term memory | Local `wiki_root` (Markdown) | Verified, distilled notes, topic pages, alerts |
+
+How they fit together today — no extra code, the agent follows [SKILL.md](SKILL.md):
+
+- **Decision → wiki.** When a thread decision or meeting minute closes in Agentyr, an agent saves a distilled note with `scripts/ingest.py --save`, or adds only new facts to the matching project note using [templates/project-report.md](templates/project-report.md).
+- **Wiki → thread.** Before starting an assigned task, an agent searches `wiki_root/knowledge` (or reads `knowledge-base-map.md`) for prior decisions and reports the summary back to the Agentyr thread.
+- **Archived docs → topic pages.** Agentyr's per-project wiki documents can be merged into `knowledge/<topic>.md` the same way inbox notes are.
+
+**Status: workflow pattern — no automatic sync ships yet.** Neither repo includes an Agentyr ↔ Ywiky sync daemon or plugin; each side keeps its own storage and moving notes is an LLM-guided step. Roadmap ideas: an optional pull script that brings Agentyr wiki documents (`GET /api/wiki`) into `knowledge/<project>.md`, and a scheduled job that turns new decisions into inbox notes.
 
 ## License
 
