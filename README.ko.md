@@ -124,6 +124,45 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 - 빠른 매핑: `knowledge-base-map.md` 읽기
 - 선택: 주간 크론 — 인박스 검증 → `knowledge/<topic>.md` 통합 → 처리된 파일 보관
 
+## 실행 모드 — 접근 권한으로 고르는 3단계
+
+브랜드가 아니라 에이전트가 실제로 가진 도구에 맞는 단계를 고르세요. 어느 단계도 커넥터를 설치하거나 파일 접근 권한을 주지 않습니다.
+
+| 모드 | 에이전트가 가진 것 | Ywiky 로드 방법 | 결과 |
+|------|--------------------|-----------------|------|
+| **Mode 1 — 채팅 / 프롬프트 전용** | 셸·로컬 파일 없음 (시스템 프롬프트, 사용자 지침, 메모리, 공유 문서) | [AGENT_PROMPT.md](AGENT_PROMPT.md)를 에이전트 지시문에 붙여넣기 | 복사하거나 에이전트 자체 메모리에 둘 수 있는 구조화된 Markdown 답변 |
+| **Mode 2 — URL / 파일 지원** | raw URL을 가져오고 워크스페이스 파일을 읽고 쓸 수 있음. Python/셸 설치는 없음 | raw [AGENT_PROMPT.md](AGENT_PROMPT.md) 또는 [SKILL.md](SKILL.md) URL 로드 | 에이전트 워크스페이스/메모리 폴더에 요약 노트 저장 |
+| **Mode 3 — 전체 CLI + 로컬 스크립트** | `curl` + Python이 되는 셸 | 전체 [SKILL.md](SKILL.md) + `scripts/ingest.py` (`--verify`, `--save`, `--notify`, `--alerts`) | `wiki_root/knowledge/inbox/` 아래 노트 + 로컬 알림 큐 |
+
+바로 쓰는 raw 진입 URL (브랜치 규칙: 아래 URL은 `main` 기준이며, 아직 머지되지 않은 브랜치에서는 `main` 대신 브랜치 이름을 넣으세요 — 예: `feat/universal-agent-prompt`):
+
+- `AGENT_PROMPT.md` — Mode 1/2 진입점: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
+- `SKILL.md` — Mode 2/3 진입점: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
+
+## 에이전트 호환성 매트릭스
+
+### 검증 완료 / 기존 CLI 대상
+
+| 에이전트 | 모드 | 설치 | 상태 |
+|----------|------|------|------|
+| **Claude Code** | Mode 3 | 스킬 폴더 (위의 *에이전트별 설치 위치* 표 참고) | Verified / existing CLI target |
+| **Codex CLI** | Mode 3 | 스킬 폴더 + `AGENTS.md` 규칙 | Verified / existing CLI target |
+| **Cursor** | Mode 3 | 스킬 폴더 또는 `.cursor/rules` | Verified / existing CLI target |
+| **Hermes** | Mode 3 | 스킬 폴더 | Verified / existing CLI target |
+
+### 개인 / 멀티 에이전트 대상 — 검증 상태: Agentyr 테스트 대기 (Pending Agentyr test)
+
+예상 모드일 뿐이며, 아직 끝까지 테스트한 항목은 없습니다.
+
+| 에이전트 | 예상 모드 | 접근 가정 | 검증 상태 |
+|----------|-----------|-----------|-----------|
+| **Grok Bot** — [커뮤니티 템플릿](https://x.ai/bot/ODzi9HX2HOreEdk2cBCNG) | Mode 1 — 채팅 / 프롬프트 전용 | 원격 X 에이전트, 자체 메모리 사용 — 로컬 파일 읽기 불가 | Pending Agentyr test |
+| **Pickle** | Mode 2/3 | 워크스페이스 파일 + 예약 작업 (세션에 따라 다름) | Pending Agentyr test |
+| **Muse** | Mode 2 | 미확인 | Pending Agentyr test |
+| **Click** | Mode 1 — 프롬프트 전용 | 외부 스킬 설치 없음, `AGENT_PROMPT.md` 붙여넣기 | Pending Agentyr test |
+| **Codex Dot** | Mode 2 | 미확인 | Pending Agentyr test |
+| **Bird** | 테스트 전 | 미확인 | Pending Agentyr test |
+
 ## 설정
 
 `~/.config/Ywiky/config.yaml` (`WIKI_AGENT_CONFIG` 환경변수로 오버라이드).
@@ -154,6 +193,7 @@ alert_on:
 ## 문서
 
 - [SKILL.md](SKILL.md) — 에이전트용 절차 (에이전트에 로드)
+- [AGENT_PROMPT.md](AGENT_PROMPT.md) — 셸·로컬 파일 접근이 없는 에이전트용 5단계 프롬프트 (시스템 프롬프트·사용자 지침·메모리에 붙여넣기)
 - [references/ad-detection.md](references/ad-detection.md) — 광고 vs 유용 정보 판별 가이드 (실전 예시)
 - [templates/config.example.yaml](templates/config.example.yaml) — 전체 설정 레퍼런스
 - [README.md](README.md) — English
