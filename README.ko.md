@@ -50,11 +50,11 @@ OpenHuman 같은 거대 하네스는 이 문제를 위해 전체 앱을 만듭�
 ## 빠른 시작
 
 ```bash
-# 1. 클론
-git clone https://github.com/atukunare/Ywiky.git
+# 1. 클론 — 폴더 이름은 SKILL.md의 스킬 이름과 같은 소문자 ywiky
+git clone https://github.com/atukunare/Ywiky.git ywiky
 
 # 2. 온보딩 (4문항 — 기본값으로 충분)
-cd Ywiky
+cd ywiky
 python3 scripts/onboarding.py
 
 # 3. 사용 — 채팅에 링크/텍스트 붙여넣고 "저장해줘"
@@ -64,10 +64,12 @@ python3 scripts/onboarding.py
 
 | 에이전트 | 설치 위치 | 비고 |
 |---------|-----------|------|
-| **Claude Code** | `~/.claude/skills/Ywiky/` | 세션 시작 시 자동 인식 |
-| **Hermes** | `~/.hermes/profiles/<프로필>/skills/note-taking/Ywiky/` | **다음 세션부터** 인식 |
+| **Claude Code** | `~/.claude/skills/ywiky/` | 세션 시작 시 자동 인식 |
+| **Hermes** | `~/.hermes/profiles/<프로필>/skills/note-taking/ywiky/` | **다음 세션부터** 인식 |
 | **Codex CLI** | 스킬 폴더를 `~/.codex/`에 복사 + `AGENTS.md`에 규칙 추가 | Codex는 스킬 폴더를 자동 스캔하지 않을 수 있음 — AGENTS.md에서 참조 필요 |
-| **Cursor** | `~/.cursor/skills/Ywiky/` (또는 프로젝트 `.cursor/rules`) | Cursor 버전별 스킬 폴더 경로 확인 |
+| **Cursor** | `~/.cursor/skills/ywiky/` (또는 프로젝트 `.cursor/rules`) | Cursor 버전별 스킬 폴더 경로 확인 |
+
+설치 폴더는 `SKILL.md`의 `name: ywiky`와 같은 소문자 `ywiky`여야 합니다(Agent Skills 표준: 폴더 이름 = 스킬 이름). 표시 이름은 **Ywiky** 그대로이고 설정 경로 `~/.config/Ywiky/config.yaml`도 바뀌지 않습니다.
 
 ### 문제 해결 — "에이전트가 이 스킬 없다고 해요"
 
@@ -76,9 +78,9 @@ python3 scripts/onboarding.py
   ```markdown
   ## 위키 저장
   사용자가 링크/텍스트 저장을 요청하면
-  ~/.codex/skills/Ywiky/SKILL.md 의 Ywiky 스킬을 사용한다.
+  ~/.codex/skills/ywiky/SKILL.md 의 Ywiky 스킬을 사용한다.
   ```
-- **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`Ywiky`)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/Ywiky/config.yaml` 생성 여부를 확인하세요.
+- **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`ywiky`, 소문자)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/Ywiky/config.yaml` 생성 여부를 확인하세요.
 - 스크립트는 에이전트가 찾지 못해도 터미널에서 직접 실행할 수 있습니다: `python3 scripts/ingest.py --verify <url>` — *분류/번역* 단계만 SKILL.md를 읽은 LLM이 필요합니다.
 
 ## 사용법
@@ -180,6 +182,23 @@ alert_on:
 - **사용법:** Grok Bot 앱(데스크톱/iOS) 설치 → 링크 열기 → "Add to Grok Bot" 클릭 → 채팅에 링크/텍스트 붙여넣기.
 
 > 참고: Grok Bot은 원격 X 에이전트라 자체 메모리 공간을 쓰며 로컬 `~/wiki` 파일은 읽을 수 없습니다. 로컬 파일 위키가 필요하면 위의 스킬 폴더 설치를 사용하세요. 직접 봇을 만들려면 Grok Bot 앱에서 봇을 생성하고 [SKILL.md](SKILL.md)의 절차를 봇 설명에 붙여넣으면 됩니다.
+
+## Agentyr — 멀티 에이전트 위키 메모리
+
+[Agentyr](https://github.com/atukunare/agentyr)는 여러 AI 에이전트를 한 보드에서 운영하는 자체 호스팅 컨트롤 타워입니다(공지·작업·회의·파일, 그리고 서버 쪽 위키 아카이브). Ywiky는 그 짝의 다른 절반 — 같은 기기에 있는 어떤 에이전트든 검색할 수 있는 공유 **장기 Markdown 위키 메모리**입니다.
+
+| 계층 | 저장 위치 | 담는 것 |
+|------|-----------|---------|
+| **Agentyr** — 공유 보드 | 서버 (SQLite + 업로드 폴더) | 승인, 배정, 회의 결정, 프로젝트별 스레드 |
+| **Ywiky** — 장기 기억 | 로컬 `wiki_root` (Markdown) | 검증·요약한 노트, 주제 문서, 알림 |
+
+지금 바로 쓰는 방법 — 추가 코드 없이 에이전트가 [SKILL.md](SKILL.md)를 따릅니다:
+
+- **결정 → 위키.** Agentyr 스레드의 결정이나 회의록이 마무리되면 에이전트가 `scripts/ingest.py --save`로 요약 노트를 저장하거나, [templates/project-report.md](templates/project-report.md) 형식으로 해당 프로젝트 문서에 새 사실만 덧붙입니다.
+- **위키 → 스레드.** 배정된 작업을 시작하기 전에 에이전트가 `wiki_root/knowledge`(또는 `knowledge-base-map.md`)에서 이전 결정을 찾아 요약을 Agentyr 스레드에 보고합니다.
+- **보관 문서 → 주제 문서.** Agentyr의 프로젝트별 위키 문서도 인박스 노트처럼 `knowledge/<topic>.md`로 통합할 수 있습니다.
+
+**현재 상태: 워크플로 패턴이며 자동 동기화는 아직 없음.** 두 저장소 모두 Agentyr ↔ Ywiky 자동 동기화 데몬이나 플러그인을 아직 제공하지 않습니다. 각자 저장소를 따로 두고, 옮기는 단계는 LLM이 안내에 따라 수행합니다. 로드맵 아이디어: Agentyr 위키 문서(`GET /api/wiki`)를 `knowledge/<project>.md`로 가져오는 선택적 스크립트, 새 결정을 인박스 노트로 만드는 예약 작업.
 
 ## 라이선스
 
