@@ -80,6 +80,14 @@ The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.m
 - **Still not found?** Check the folder name matches the skill name (`ywiky`, lowercase), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
 - The scripts themselves don't need the agent to find them — you can also call `python3 scripts/ingest.py --verify <url>` directly from a terminal; only the *classification/translation* step requires an LLM that has read SKILL.md.
 
+### Windows (PowerShell)
+
+From the repository root, run `python scripts/onboarding.py`. Press Enter to accept the defaults. Your settings go in `$HOME\.config\Ywiky\config.yaml` and notes go in `$HOME\wiki\knowledge\inbox`. Save your Markdown file as UTF-8 and quote paths containing spaces:
+
+```powershell
+python scripts/ingest.py --save ".\my note.md"
+```
+
 ## Usage
 
 ### Ingest (when content arrives in chat)
