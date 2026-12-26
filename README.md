@@ -132,6 +132,45 @@ python3 scripts/ingest.py --alerts --clear    # archive
 - Fast mapping: read `knowledge-base-map.md`
 - Optional weekly cron: verify inbox → merge into `knowledge/<topic>.md` → archive processed files
 
+## Execution modes — 3 tiers, chosen by access
+
+Pick the tier that matches the tools the agent actually has — not the brand name. None of these tiers installs a connector or grants file access.
+
+| Mode | Agent has | How to load Ywiky | Result |
+|------|-----------|-------------------|--------|
+| **Mode 1 — Chat / Prompt-only** | No shell, no local files (system prompt, custom instructions, memory, shared doc) | Paste [AGENT_PROMPT.md](AGENT_PROMPT.md) into the agent's instructions | Structured Markdown reply you can copy or store in the agent's own memory |
+| **Mode 2 — URL / File-capable** | Can fetch raw URLs and read/write workspace files; no Python/shell install | Load the raw [AGENT_PROMPT.md](AGENT_PROMPT.md) or [SKILL.md](SKILL.md) URL | Distilled note saved in the agent's workspace or memory folder |
+| **Mode 3 — Full CLI + Local scripts** | Shell with `curl` + Python | Full [SKILL.md](SKILL.md) + `scripts/ingest.py` (`--verify`, `--save`, `--notify`, `--alerts`) | Note under `wiki_root/knowledge/inbox/` + local alert queue |
+
+Direct raw entry URLs (branch convention: these use `main`; on an unmerged branch swap `main` for the branch name, e.g. `feat/universal-agent-prompt`):
+
+- `AGENT_PROMPT.md` — Mode 1/2 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
+- `SKILL.md` — Mode 2/3 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
+
+## Agent compatibility matrix
+
+### Verified / existing CLI targets
+
+| Agent | Mode | Install | Status |
+|-------|------|---------|--------|
+| **Claude Code** | Mode 3 | Skill folder (paths in *Install per agent* above) | Verified / existing CLI target |
+| **Codex CLI** | Mode 3 | Skill folder + `AGENTS.md` rule | Verified / existing CLI target |
+| **Cursor** | Mode 3 | Skill folder or `.cursor/rules` | Verified / existing CLI target |
+| **Hermes** | Mode 3 | Skill folder | Verified / existing CLI target |
+
+### Personal / multi-agent targets — Verification status: Pending Agentyr test
+
+Expected mode only; none of these has been tested end-to-end yet.
+
+| Agent | Expected mode | Access assumption | Verification status |
+|-------|---------------|-------------------|---------------------|
+| **Grok Bot** — [community template](https://x.ai/bot/ODzi9HX2HOreEdk2cBCNG) | Mode 1 — Chat / Prompt-only | Remote X agent with its own memory; cannot read local files | Pending Agentyr test |
+| **Pickle** | Mode 2/3 | Workspace files and scheduled actions (depends on the session) | Pending Agentyr test |
+| **Muse** | Mode 2 | Unverified | Pending Agentyr test |
+| **Click** | Mode 1 — prompt-only | No external skill install; paste `AGENT_PROMPT.md` | Pending Agentyr test |
+| **Codex Dot** | Mode 2 | Unverified | Pending Agentyr test |
+| **Bird** | TBD | Unverified | Pending Agentyr test |
+
 ## Configuration
 
 `~/.config/Ywiky/config.yaml` (override with `WIKI_AGENT_CONFIG`).
@@ -162,6 +201,7 @@ alert_on:
 ## Docs
 
 - [SKILL.md](SKILL.md) — the agent-facing procedure (load this into your agent)
+- [AGENT_PROMPT.md](AGENT_PROMPT.md) — portable 5-step prompt for agents without shell or local file access (paste into system prompt / custom instructions / memory)
 - [references/ad-detection.md](references/ad-detection.md) — ad-vs-useful classification guide with worked examples
 - [templates/config.example.yaml](templates/config.example.yaml) — full config reference
 
