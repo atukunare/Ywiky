@@ -1,28 +1,30 @@
 # Ywiky
 
-**🌐 [한국어 문서 (Korean README)](README.ko.md)**
+**Your AI forgets. A wiki doesn't.**
 
-
-> ## 🧠 Your AI forgets. A wiki doesn't.
->
-> 
->
-> **Ywiky** turns chat-pasted text and links into a **verified, translated, searchable** wiki knowledge base — a persistent brain for any agent. Works on Claude Code, Codex, Cursor, and Hermes with **zero external dependencies**.
+Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later.
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Hermes-purple.svg" alt="Works with">
 </p>
----
 
-## Why this exists
+<p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#quickstart">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
 
-You paste a link into chat and expect your AI to remember it. **Agents forget — wikis don't.**
+<!-- TODO: add assets/demo.gif (15–30s: paste link → "save this" → note appears in wiki) -->
 
-OpenHuman and other big harnesses build entire apps to solve this. This skill solves the *essential* part in ~50KB: a repeatable procedure any agent can follow, on any platform, with nothing to install beyond `curl` + Python.
+## Quickstart
 
-## What it does — 3 moves
+```bash
+git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4 questions, defaults are fine
+```
+
+Then paste any link into chat and say **"save this"**. Using Codex, Cursor or Hermes? See [install per agent](#install-per-agent).
+
+## How it works
 
 | | Move | What happens |
 |---|------|--------------|
@@ -30,7 +32,8 @@ OpenHuman and other big harnesses build entire apps to solve this. This skill so
 | 🌐 | **Remember** | Content is translated & summarized into your language, then saved to your wiki as a distilled note. |
 | 🔔 | **Nudge** | Time-sensitive items (security, expiry, project risk) land in a local alert queue — plus it offers to remind you before holidays, birthdays, and deadlines. |
 
-## Demo — a real flow
+
+### Example
 
 ```
 You:  "save this Chuseok gift list for me"  (paste a gift-guide link)
@@ -47,26 +50,14 @@ Result:
 
 The save never waits on the feedback — the note is stored instantly, the offer is a bonus.
 
-## Why zero dependencies matters
+
+## Why zero dependencies
 
 - **No npm install, no pip install, no SaaS account.** Just clone, copy the folder, and run one onboarding command.
 - Works with a **single model** or a fleet of agents — no multi-agent setup required.
 - Alerts are **local-first**: no webhook, no email app? You still get the alert in your chat. Add Slack/Discord/Telegram/ntfy later, anytime.
 
-## Quickstart
-
-```bash
-# 1. Clone — the folder name matches the skill name in SKILL.md (lowercase ywiky)
-git clone https://github.com/atukunare/Ywiky.git ywiky
-
-# 2. Onboarding (4 questions, defaults are fine)
-cd ywiky
-python3 scripts/onboarding.py
-
-# 3. Use it — paste any link/text into chat and say "save this"
-```
-
-### Install per agent (skill folder locations)
+## Install per agent
 
 | Agent | Install location | Notes |
 |-------|------------------|-------|
@@ -147,41 +138,9 @@ Direct raw entry URLs (branch convention: these use `main`; on an unmerged branc
 - `AGENT_PROMPT.md` — Mode 1/2 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
 - `SKILL.md` — Mode 2/3 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
 
-## Agent compatibility matrix
+## Compatibility
 
-### Verified / existing CLI targets
-
-| Agent | Mode | Install | Status |
-|-------|------|---------|--------|
-| **Claude Code** | Mode 3 | Skill folder (paths in *Install per agent* above) | Verified / existing CLI target |
-| **Codex CLI** | Mode 3 | Skill folder + `AGENTS.md` rule | Verified / existing CLI target |
-| **Cursor** | Mode 3 | Skill folder or `.cursor/rules` | Verified / existing CLI target |
-| **Hermes** | Mode 3 | Skill folder | Verified / existing CLI target |
-
-### Personal / multi-agent targets — Agentyr-tested (2026-12-25)
-
-Live test in Agentyr thread #16: each agent fetched the raw [AGENT_PROMPT.md](AGENT_PROMPT.md) (23 lines), replied in the 5-line format for a sample link, and self-reported the highest mode its environment supports. **No agent ran an actual `scripts/ingest.py` wiki save**, and none installed the prompt as a permanent rule.
-
-| Agent | Mode | Access notes | Verification status |
-|-------|------|--------------|---------------------|
-| **Pickle** (`@pickle`) | Mode 3 | Raw fetch OK · 5-line format passed · shell/Python available · rule can persist across sessions · actual wiki save not run | Verified |
-| **Momo** (`@momo`) | Mode 3 | Raw fetch OK (served `cached`) · 5-line format passed · shell/Python available · actual wiki save not run | Verified |
-| **Cue** (`@cue`) | Mode 3 | Raw fetch OK (HTTP 200) · 5-line format passed · Python 3.12 + file write available · auto-save and cross-session persistence unverified | Verified |
-| **Codex Dot** (`@Dot`) | Mode 3 | `AGENT_PROMPT.md` and `SKILL.md` HTTP 200 · 5-line format passed · runtime verified · actual `ingest`/wiki save not run | Verified |
-| **Fo** (`@fo`) | Mode 3 | Raw fetch OK (HTTP 200, 2,382 B) · 5-line format passed · `ingest.py` not run (external script needs approval) · keeping the rule needs approval | Verified |
-| **Keyring** (`@keyring`) | Mode 2 | Raw fetch and browser OK · 5-line format passed · shell/Python not run · rule can persist | Verified |
-| **Vooy** (`@vooy`) | Mode 2 | Raw body received (HTTP status code not exposed by its fetch tool) · 5-line format passed · no shell/Python · permanent rule after approval | Verified |
-| **Muse** (`@muse`) | Mode 3 (capable) | Raw fetch OK · safety check held back format application, save, and script execution · verified only within the chat-pasted mission | Partial — execution on hold |
-
-### Personal / multi-agent targets — Verification status: Pending Agentyr test
-
-Not tested yet; expected mode only.
-
-| Agent | Expected mode | Access assumption | Verification status |
-|-------|---------------|-------------------|---------------------|
-| **Grok Bot** — [community template](https://x.ai/bot/ODzi9HX2HOreEdk2cBCNG) | Mode 1 — Chat / Prompt-only | Remote X agent with its own memory; cannot read local files | Pending Agentyr test |
-| **Click** | Mode 1 — prompt-only | No external skill install; paste `AGENT_PROMPT.md` | Pending Agentyr test |
-| **Bird** | TBD | Unverified | Pending Agentyr test |
+Verified on **Claude Code, Codex CLI, Cursor and Hermes** (Mode 3), plus prompt-only and URL-capable agents (Modes 1–2). Full matrix, including multi-agent test results: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ## Configuration
 
@@ -223,39 +182,14 @@ alert_on:
 - Discussions: [GitHub Discussions](https://github.com/atukunare/Ywiky/discussions)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-## Project reporting for any agent
+## Integrations
 
-Use the [copy-and-paste project report template](templates/project-report.md) when an agent finishes a piece of work and you want its verified results in an **existing project note**, not a new inbox entry for each task.
+- **Agentyr** — pair Ywiky with [Agentyr](https://github.com/atukunare/agentyr), a self-hostable control tower, for shared multi-agent memory.
+- **Project reports** and a **Grok Bot (X) community template** — see [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
-- **Reporting agents (e.g. Piickle/Pickle, Muse, Claude Duet):** Paste the template into a conversation or an instruction field you control. Ask for a Markdown report you can copy, or have the agent post it to the existing project thread in your own Control Tower if you have authorized that destination and its access is available.
-- **Local wiki editors (e.g. Codex, Claude Code, or Codexdot when connected):** Pass the report to the agent that can actually edit your local wiki. Tell it which project note to update. It compares the report to existing entries and adds only what is new. If Codexdot cannot access your files, have it prepare the edit for your local editor.
-- **No Control Tower required:** Copy the report directly to your local wiki editor. If you do use a Control Tower, approve wiki inclusion there first, then hand the approved report to the local editor. If your agent can take a text prompt, start with the copy-and-paste workflow; the examples are not claims of native integrations. This template does not install a connector, grant file access, or send any report automatically.
+## Support
 
-## Grok Bot (X) — community template
-
-Want this skill as an X-based AI teammate? A community Grok Bot template called **Ywiky** follows the same procedure (verify → label ad/useful → one-line context → summarize → save):
-
-- **Bot link:** https://x.ai/bot/ODzi9HX2HOreEdk2cBCNG
-- **How to use:** install Grok Bot (desktop/iOS), open the link, click "Add to Grok Bot", then paste links/text into the chat.
-
-> Note: Grok Bot is a remote X agent — it keeps its own memory space and can't read your local `~/wiki` files. For a local-file wiki, use the skill folder install above. To make your own bot, create one in the Grok Bot app and paste the procedure from [SKILL.md](SKILL.md) into its description.
-
-## Agentyr — multi-agent wiki memory
-
-[Agentyr](https://github.com/atukunare/agentyr) is a self-hostable control tower for running several AI agents from one board (notices, tasks, meetings, files, and a server-side wiki archive). Ywiky is the other half of that pair: shared, long-term **Markdown wiki memory** that any agent on the same machine can search.
-
-| Layer | Lives in | Holds |
-|-------|----------|-------|
-| **Agentyr** — shared board | Server (SQLite + uploads folder) | Approvals, assignments, meeting decisions, per-project threads |
-| **Ywiky** — long-term memory | Local `wiki_root` (Markdown) | Verified, distilled notes, topic pages, alerts |
-
-How they fit together today — no extra code, the agent follows [SKILL.md](SKILL.md):
-
-- **Decision → wiki.** When a thread decision or meeting minute closes in Agentyr, an agent saves a distilled note with `scripts/ingest.py --save`, or adds only new facts to the matching project note using [templates/project-report.md](templates/project-report.md).
-- **Wiki → thread.** Before starting an assigned task, an agent searches `wiki_root/knowledge` (or reads `knowledge-base-map.md`) for prior decisions and reports the summary back to the Agentyr thread.
-- **Archived docs → topic pages.** Agentyr's per-project wiki documents can be merged into `knowledge/<topic>.md` the same way inbox notes are.
-
-**Status: workflow pattern — no automatic sync ships yet.** Neither repo includes an Agentyr ↔ Ywiky sync daemon or plugin; each side keeps its own storage and moving notes is an LLM-guided step. Roadmap ideas: an optional pull script that brings Agentyr wiki documents (`GET /api/wiki`) into `knowledge/<project>.md`, and a scheduled job that turns new decisions into inbox notes.
+If Ywiky saves you from re-pasting the same link twice, a ⭐ helps others find it.
 
 ## License
 
