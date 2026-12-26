@@ -10,7 +10,12 @@ Questions:
   4. Alert channel (webhook/email optional; default = current chat)
 
 Usage:
-    python3 scripts/onboarding.py
+    python3 scripts/onboarding.py           # fresh install: asks 4 questions
+    python3 scripts/onboarding.py --force   # reconfigure: overwrite an existing config
+
+If a config already exists (at $WIKI_AGENT_CONFIG, ~/.config/Ywiky/config.yaml,
+or the legacy ~/.config/wiki-knowledge-agent/config.yaml), onboarding keeps it
+and exits without asking anything, so reinstalling never wipes your settings.
 """
 import os
 import sys
@@ -76,7 +81,23 @@ def yaml_scalar(v) -> str:
     return str(v)
 
 
+def existing_config():
+    """Return the config path Ywiky already uses, or None on a fresh install."""
+    if DEFAULT_CONFIG.exists():
+        return DEFAULT_CONFIG
+    if not os.environ.get(CONFIG_ENV) and LEGACY_CONFIG.exists():
+        return LEGACY_CONFIG
+    return None
+
+
 def main() -> None:
+    force = "--force" in sys.argv[1:]
+    found = existing_config()
+    if found and not force:
+        print(f"✅ Existing Ywiky config kept: {found}")
+        print("   Nothing was changed. To reconfigure, run: python3 scripts/onboarding.py --force")
+        return
+
     print("=" * 60)
     print(" Ywiky — onboarding")
     print(" Creates a config file. Defaults are shown in [brackets].")
@@ -126,8 +147,9 @@ def main() -> None:
         },
     }
 
-    if LEGACY_CONFIG.exists() and not DEFAULT_CONFIG.exists() and not os.environ.get(CONFIG_ENV):
-        print(f"\n(기존 설정 발견: {LEGACY_CONFIG} — 새 위치에 저장합니다. 기존 파일은 그대로 둡니다.)")
+    if found:
+        print(f"\n(--force: replacing settings from {found}. The old file at {LEGACY_CONFIG} is left as is.)"
+              if found == LEGACY_CONFIG else f"\n(--force: overwriting {found})")
 
     write_config_yaml(DEFAULT_CONFIG, config)
 
@@ -142,7 +164,7 @@ def main() -> None:
     print(f"  notify          : tier0=always | webhook={webhook or 'none'} | email={email or 'none'} | ntfy={ntfy or 'none'}")
     print("\nTo change anything later, edit the config or ask your model:")
     print('  e.g. "알림 채널 추가해줘" → the model updates config.yaml.')
-    print("To re-run: python3 scripts/onboarding.py")
+    print("To reconfigure: python3 scripts/onboarding.py --force")
 
 
 if __name__ == "__main__":
