@@ -168,4 +168,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Redirected Windows output may use a code page without Korean or emoji.
+    if os.name == "nt" and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

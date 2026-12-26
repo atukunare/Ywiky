@@ -77,6 +77,14 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 - **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`ywiky`, 소문자)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/Ywiky/config.yaml` 생성 여부를 확인하세요.
 - 스크립트는 에이전트가 찾지 못해도 터미널에서 직접 실행할 수 있습니다: `python3 scripts/ingest.py --verify <url>` — *분류/번역* 단계만 SKILL.md를 읽은 LLM이 필요합니다.
 
+### Windows (PowerShell)
+
+저장소 루트에서 `python scripts/onboarding.py`를 실행하세요. Enter 키를 누르면 기본값이 적용됩니다. 설정은 `$HOME\.config\Ywiky\config.yaml`에, 노트는 `$HOME\wiki\knowledge\inbox`에 저장됩니다. 마크다운 파일은 UTF-8로 저장하고 공백이 있는 경로는 따옴표로 감싸세요.
+
+```powershell
+python scripts/ingest.py --save ".\my note.md"
+```
+
 ## 사용법
 
 ### 수집 (채팅에 내용이 도착하면)
