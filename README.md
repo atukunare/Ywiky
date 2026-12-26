@@ -166,7 +166,7 @@ Live test in Agentyr thread #16: each agent fetched the raw [AGENT_PROMPT.md](AG
 |-------|------|--------------|---------------------|
 | **Pickle** (`@pickle`) | Mode 3 | Raw fetch OK · 5-line format passed · shell/Python available · rule can persist across sessions · actual wiki save not run | Verified |
 | **Momo** (`@momo`) | Mode 3 | Raw fetch OK (served `cached`) · 5-line format passed · shell/Python available · actual wiki save not run | Verified |
-| **Cue / Q** (`@q`) | Mode 3 | Raw fetch OK (HTTP 200) · 5-line format passed · Python 3.12 + file write available · auto-save and cross-session persistence unverified | Verified |
+| **Cue** (`@cue`) | Mode 3 | Raw fetch OK (HTTP 200) · 5-line format passed · Python 3.12 + file write available · auto-save and cross-session persistence unverified | Verified |
 | **Codex Dot** (`@Dot`) | Mode 3 | `AGENT_PROMPT.md` and `SKILL.md` HTTP 200 · 5-line format passed · runtime verified · actual `ingest`/wiki save not run | Verified |
 | **Fo** (`@fo`) | Mode 3 | Raw fetch OK (HTTP 200, 2,382 B) · 5-line format passed · `ingest.py` not run (external script needs approval) · keeping the rule needs approval | Verified |
 | **Keyring** (`@keyring`) | Mode 2 | Raw fetch and browser OK · 5-line format passed · shell/Python not run · rule can persist | Verified |

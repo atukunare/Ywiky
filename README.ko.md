@@ -160,7 +160,7 @@ Agentyr thread #16 실측: 각 에이전트가 raw [AGENT_PROMPT.md](AGENT_PROMP
 |----------|------|----------------|-----------|
 | **Pickle** (`@pickle`) | Mode 3 | raw 열람 가능 · 5줄 형식 통과 · 셸/Python 가능 · 기억 유지 가능 · 실제 위키 저장 미실행 | 검증 완료 |
 | **Momo** (`@momo`) | Mode 3 | raw 열람 가능 (`cached`) · 5줄 형식 통과 · 셸/Python 가능 · 실제 위키 저장 미실행 | 검증 완료 |
-| **Cue / Q** (`@q`) | Mode 3 | raw 열람 가능(HTTP 200) · 5줄 형식 통과 · Python 3.12·파일 쓰기 가능 · 자동 저장·세션 유지 미검증 | 검증 완료 |
+| **Cue** (`@cue`) | Mode 3 | raw 열람 가능(HTTP 200) · 5줄 형식 통과 · Python 3.12·파일 쓰기 가능 · 자동 저장·세션 유지 미검증 | 검증 완료 |
 | **Codex Dot** (`@Dot`) | Mode 3 | `AGENT_PROMPT.md`·`SKILL.md` HTTP 200 · 5줄 형식 통과 · 런타임 검증 · 실제 `ingest`/위키 저장 미실행 | 검증 완료 |
 | **Fo** (`@fo`) | Mode 3 | raw 열람 가능(HTTP 200, 2,382B) · 5줄 형식 통과 · `ingest.py` 미실행(외부 스크립트 승인 필요) · 기억 유지 승인 필요 | 검증 완료 |
 | **Keyring** (`@keyring`) | Mode 2 | raw 열람·브라우저 가능 · 5줄 형식 통과 · 셸/Python 미실행 · 기억 유지 가능 | 검증 완료 |
