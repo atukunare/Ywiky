@@ -19,7 +19,7 @@ Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summ
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
-cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4 questions, defaults are fine
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4 questions on a fresh install; an existing config is kept
 ```
 
 Then paste any link into chat and say **"save this"**. Using Codex, Cursor or Hermes? See [install per agent](#install-per-agent).
@@ -146,7 +146,9 @@ Verified on **Claude Code, Codex CLI, Cursor and Hermes** (Mode 3), plus prompt-
 
 `~/.config/Ywiky/config.yaml` (override with `WIKI_AGENT_CONFIG`).
 
-Upgrading from `wiki-knowledge-agent`? Nothing breaks: while `~/.config/Ywiky/config.yaml` does not exist, the scripts read the legacy `~/.config/wiki-knowledge-agent/config.yaml` automatically. Copy it over (or just re-run onboarding) whenever you like.
+Upgrading from `wiki-knowledge-agent`? Nothing breaks: while `~/.config/Ywiky/config.yaml` does not exist, the scripts read the legacy `~/.config/wiki-knowledge-agent/config.yaml` automatically. Copy it over (or run `python3 scripts/onboarding.py --force`) whenever you like.
+
+Reinstalling is safe: if a config already exists (including at `WIKI_AGENT_CONFIG` or the legacy path), onboarding keeps it and changes nothing. Use `--force` to reconfigure.
 
 Full reference: [`templates/config.example.yaml`](templates/config.example.yaml)
 

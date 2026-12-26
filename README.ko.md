@@ -17,7 +17,7 @@
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
-cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4문항, 기본값으로 충분
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시 4문항, 기존 설정이 있으면 그대로 유지
 ```
 
 이제 채팅에 링크를 붙여넣고 **"저장해줘"** 라고 하면 됩니다. Codex, Cursor, Hermes를 쓴다면 아래 [에이전트별 설치 위치](#에이전트별-설치-위치)를 보세요.
@@ -143,7 +143,9 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 
 `~/.config/Ywiky/config.yaml` (`WIKI_AGENT_CONFIG` 환경변수로 오버라이드).
 
-`wiki-knowledge-agent`에서 올라오는 경우: `~/.config/Ywiky/config.yaml`이 없으면 스크립트가 기존 `~/.config/wiki-knowledge-agent/config.yaml`을 자동으로 읽습니다. 원할 때 복사하거나 온보딩을 다시 실행하면 됩니다.
+`wiki-knowledge-agent`에서 올라오는 경우: `~/.config/Ywiky/config.yaml`이 없으면 스크립트가 기존 `~/.config/wiki-knowledge-agent/config.yaml`을 자동으로 읽습니다. 원할 때 복사하거나 `python3 scripts/onboarding.py --force`로 다시 설정하면 됩니다.
+
+재설치해도 안전합니다: 설정 파일이 이미 있으면(`WIKI_AGENT_CONFIG`, 레거시 경로 포함) 온보딩은 아무것도 바꾸지 않고 그대로 둡니다. 다시 설정하려면 `--force`를 쓰세요.
 
 전체 레퍼런스: [`templates/config.example.yaml`](templates/config.example.yaml)
 
