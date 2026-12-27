@@ -5,6 +5,7 @@
 채팅에 링크를 붙여넣고 "저장해줘" 한마디면 — Ywiky가 링크를 검증하고, 광고를 걸러내고, 내 언어로 요약해 에이전트가 나중에 찾아 쓸 수 있는 Markdown 위키에 정리합니다.
 
 <p align="center">
+  <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
