@@ -14,6 +14,9 @@
 
 <p align="center"><b>🌐 <a href="README.md">English</a></b> · <a href="#빠른-시작">빠른 시작</a> · <a href="#어떻게-동작하나">동작 방식</a> · <a href="docs/COMPATIBILITY.ko.md">호환성</a></p>
 
+<p align="center"><img src="assets/demo-chat.gif" alt="링크를 붙여넣고 &quot;save this&quot;라고 하면 Ywiky가 검증·요약해 위키에 저장" width="800"></p>
+<p align="center"><sub>채팅 흐름 예시 화면입니다. 실제 스크립트 출력은 아래 터미널 데모에 있어요.</sub></p>
+
 ## 빠른 시작
 
 ```bash
@@ -84,7 +87,9 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 
 모델이 SKILL.md를 따라: 검증 → 판별 → 저장 전 피드백 → 번역/요약 → 저장 → (필요시) 알림.
 
-스크립트 보조:
+스크립트 보조 (실제 실행):
+
+<p align="center"><img src="assets/demo-terminal.gif" alt="Ywiky 수집 스크립트 실제 터미널 실행" width="800"></p>
 
 ```bash
 # URL 검증
