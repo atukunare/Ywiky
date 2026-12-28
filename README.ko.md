@@ -10,6 +10,7 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Hermes-purple.svg" alt="Works with">
+  <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
 <p align="center"><b>🌐 <a href="README.md">English</a></b> · <a href="#빠른-시작">빠른 시작</a> · <a href="#어떻게-동작하나">동작 방식</a> · <a href="docs/COMPATIBILITY.ko.md">호환성</a></p>
