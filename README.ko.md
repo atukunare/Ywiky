@@ -34,6 +34,7 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 | 🔎 | **검증 (Verify)** | 링크 도착 즉시 확인 (HTTP 상태/리다이렉트). 광고와 진짜 유용한 정보를 분리. |
 | 🌐 | **기억 (Remember)** | 콘텐츠를 내 언어로 번역·요약해 위키에 요약 노트로 저장. |
 | 🔔 | **알림 (Nudge)** | 시급한 항목(보안/만료/리스크)은 로컬 알림 큐에 — 그리고 명절·생일·마감 전에 미리 알려줄지 제안. |
+| 📁 | **프로젝트 문서 유지** | 코딩 작업 뒤 저장소 `CHANGELOG.md`와 프로젝트별 위키 허브 한 장을 갱신합니다. Claude Code 훅이 문서가 코드보다 뒤처지면 끝내지 못하게 막습니다. |
 
 ### 예시
 
@@ -126,8 +127,19 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 ├── alerts/
 │   ├── notifications.md              ← Tier-0 알림 큐
 │   └── archive/                      ← 처리된 알림
+├── projects/<프로젝트>.md            ← 프로젝트별 허브 (상태·남은 일·재개 가이드)
 └── knowledge-base-map.md             ← RAG 인벤토리 (주제 → 파일)
 ```
+
+### 프로젝트 문서 (에이전트가 자꾸 잊는 것)
+
+사실은 한 번만 씁니다. 상세는 저장소 `CHANGELOG.md`, 짧은 상태 허브는 `<wiki_root>/projects/<프로젝트>.md` ([템플릿](templates/project-hub.md)). 어느 저장소에서든 점검:
+
+```bash
+python3 ~/.claude/skills/ywiky/scripts/project_check.py
+```
+
+강제하려면 [templates/project-docs-rule.md](templates/project-docs-rule.md)의 규칙과 Claude Code Stop 훅을 넣으세요. 코드가 문서보다 나중에 바뀌었으면 한 번 종료를 막고 무엇을 고칠지 알려줍니다. `CHANGELOG.md`도 허브도 없는 저장소는 건너뜁니다.
 
 ### RAG (에이전트가 위키를 지식 채널로 활용)
 

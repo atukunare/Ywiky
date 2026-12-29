@@ -4,7 +4,7 @@ description: "Turn chat-pasted text/links into a verified, translated, searchabl
 metadata:
   display-name: "Ywiky"
   category: "note-taking"
-  triggers: "save this, save this link, bookmark, bookmark this, add to wiki, remember this, archive this, store this, clip this, note this, paste this, wiki, knowledge base, any alerts?, check alerts, notifications, save for later, 북마크, 링크 저장, 링크 저장해줘, 저장해줘, 위키에 저장, 위키에 넣어줘, 붙여넣기 정리, 인박스, 알림 있어?, 알림 확인"
+  triggers: "update project docs, project hub, changelog, 문서 업데이트, 문서까지 수정, 프로젝트 문서, 위키 문서 갱신, save this, save this link, bookmark, bookmark this, add to wiki, remember this, archive this, store this, clip this, note this, paste this, wiki, knowledge base, any alerts?, check alerts, notifications, save for later, 북마크, 링크 저장, 링크 저장해줘, 저장해줘, 위키에 저장, 위키에 넣어줘, 붙여넣기 정리, 인박스, 알림 있어?, 알림 확인"
 ---
 
 # Ywiky
@@ -141,6 +141,21 @@ python3 scripts/ingest.py --notify "API key expiring 2026-09-01" --category secu
 python3 scripts/ingest.py --alerts
 ```
 
+## Project docs (repo + wiki hub)
+
+Use when a task changed a project's code, or the user asks to update project docs. Each fact is written once:
+
+| Where | File | Holds |
+|---|---|---|
+| Repo | `CHANGELOG.md` | Detail of record: what changed, how it was verified, version/commit |
+| Repo | `README.md` | Setup, usage, structure. Touch only when those changed |
+| Wiki | `<wiki_root>/projects/<project>.md` | Hub from [templates/project-hub.md](templates/project-hub.md): status line, Remaining, last 3 Recent entries, resume guide, links. Never copies CHANGELOG detail |
+| Wiki | `<wiki_root>/reports/worklog-YYYY-MM.md` | Optional monthly working log: `## YYYY-MM-DD` headings, newest on top, one or two lines per task with links to the CHANGELOG and the hub |
+
+Order: CHANGELOG → hub → README (if needed) → working log (if kept). Then run `python3 scripts/project_check.py` from the repo and do not report the task as done while it says docs are behind. Keep the hub short: when a 4th Recent entry arrives, drop the oldest from the hub. Secrets: paths only, never read or copy them.
+
+To make this automatic, see [templates/project-docs-rule.md](templates/project-docs-rule.md): an AGENTS.md/CLAUDE.md rule for any agent, and a Claude Code Stop hook (`project_check.py --hook`) that blocks finishing once when code changed after the docs.
+
 ## Project reporting (opt-in)
 
 Use [the project report template](templates/project-report.md) when the user asks to report work or add a work report to an existing project note. This is separate from link/text capture above. Do not run the default inbox saver for project reports.
@@ -174,6 +189,9 @@ Without verified local write access, return a Markdown report, not a claim that 
 
 - `scripts/onboarding.py` — interactive config wizard
 - `scripts/ingest.py` — verify / save / notify / alerts CLI
+- `scripts/project_check.py` — are CHANGELOG.md and the wiki hub behind the code? (`--hook` for Claude Code Stop)
+- `templates/project-hub.md` — one-page project hub for the wiki
+- `templates/project-docs-rule.md` — end-of-task docs rule + Claude Code hook setup
 - `templates/config.example.yaml` — full config reference
 - `references/ad-detection.md` — ad-vs-useful classification rules with worked examples
 - `README.md` — public repo docs (EN/KR)

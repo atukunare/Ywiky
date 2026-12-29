@@ -34,6 +34,7 @@ Then paste any link into chat and say **"save this"**. Using Codex, Cursor or He
 | 🔎 | **Verify** | Links are checked on arrival (HTTP status, redirects). Ads are separated from genuinely useful content. |
 | 🌐 | **Remember** | Content is translated & summarized into your language, then saved to your wiki as a distilled note. |
 | 🔔 | **Nudge** | Time-sensitive items (security, expiry, project risk) land in a local alert queue — plus it offers to remind you before holidays, birthdays, and deadlines. |
+| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. A Claude Code hook stops it from finishing while the docs lag the code. |
 
 
 ### Example
@@ -127,8 +128,19 @@ python3 scripts/ingest.py --alerts --clear    # archive
 ├── alerts/
 │   ├── notifications.md              ← Tier-0 alert queue
 │   └── archive/                      ← cleared alerts
+├── projects/<project>.md            ← one hub per project (status, remaining, resume guide)
 └── knowledge-base-map.md             ← RAG inventory (topic → file)
 ```
+
+### Project docs (agents forget them)
+
+Each fact is written once: detail in the repo's `CHANGELOG.md`, a short status hub in `<wiki_root>/projects/<project>.md` ([template](templates/project-hub.md)). Check from any repo:
+
+```bash
+python3 ~/.claude/skills/ywiky/scripts/project_check.py
+```
+
+To enforce it, add the rule and the Claude Code Stop hook from [templates/project-docs-rule.md](templates/project-docs-rule.md). The hook blocks finishing once when code changed after the docs; repos with neither a `CHANGELOG.md` nor a hub are skipped.
 
 ### RAG (agents using the wiki as a knowledge channel)
 
