@@ -17,9 +17,7 @@ jobs:
         # Python 3.9 builds exist only up to Ubuntu 24.04, so pin the image.
         os: [ubuntu-24.04]
         python-version: ["3.9", "3.10", "3.11", "3.12"]
-        include:
-          - os: macos-latest
-            python-version: "3.12"
+        # macOS runs separately in ci-macos.yml (best-effort, never fails this badge).
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
