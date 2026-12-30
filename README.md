@@ -2,23 +2,32 @@
 
 **Your AI forgets. A wiki doesn't.**
 
-Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later. When your coding agents finish a task, it makes sure the project's CHANGELOG and wiki page are updated too.
+Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later. Works in a personal AI assistant with nothing to install, or in your coding agent. When your coding agents finish a task, it makes sure the project's CHANGELOG and wiki page are updated too.
 
 <p align="center">
   <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes-purple.svg" alt="Works with">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes%20%7C%20AI%20assistants-purple.svg" alt="Works with">
   <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
-<p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#quickstart">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
+<p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#two-ways-to-use-it">Assistant or coding agent</a> · <a href="#quickstart-coding-agents">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
 
 <p align="center"><img src="assets/demo-chat.gif" alt="Paste a link, say &quot;save this&quot;, and Ywiky verifies, summarizes and files it into your wiki" width="800"></p>
 <p align="center"><sub>Illustration of the chat flow. The terminal run below shows the real script output.</sub></p>
 
-## Quickstart
+## Two ways to use it
+
+| You use | Setup | Then |
+|---|---|---|
+| 💬 **A personal AI assistant** (no terminal, no install) | Paste [AGENT_PROMPT.md](AGENT_PROMPT.md) into its custom instructions or memory, or just tell it: *"Read https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md and follow it when I say save this."* | Share a link from your phone, say "save this" |
+| 🛠️ **A coding agent** (Claude Code, Codex, Cursor, Antigravity, Hermes) | Clone + one onboarding command, below | Full wiki on disk, alerts, project docs after every task |
+
+Same 5 steps either way: verify, classify, nudge, distill, save. The assistant saves into whatever it can reach (its memory, a workspace folder, or a Markdown reply you keep) and says which. Tested assistants: [Compatibility](docs/COMPATIBILITY.md).
+
+## Quickstart (coding agents)
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky

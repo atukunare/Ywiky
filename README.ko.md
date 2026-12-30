@@ -2,21 +2,30 @@
 
 **에이전트는 잊습니다. 위키는 잊지 않습니다.**
 
-채팅에 링크를 붙여넣고 "저장해줘" 한마디면 — Ywiky가 링크를 검증하고, 광고를 걸러내고, 내 언어로 요약해 에이전트가 나중에 찾아 쓸 수 있는 Markdown 위키에 정리합니다. 코딩 에이전트가 작업을 마치면 그 프로젝트의 CHANGELOG와 위키 페이지까지 갱신되게 합니다.
+채팅에 링크를 붙여넣고 "저장해줘" 한마디면 — Ywiky가 링크를 검증하고, 광고를 걸러내고, 내 언어로 요약해 에이전트가 나중에 찾아 쓸 수 있는 Markdown 위키에 정리합니다. 설치 없이 개인 AI 비서에서도, 코딩 에이전트에서도 씁니다. 코딩 에이전트가 작업을 마치면 그 프로젝트의 CHANGELOG와 위키 페이지까지 갱신되게 합니다.
 
 <p align="center">
   <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes-purple.svg" alt="Works with">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes%20%7C%20AI%20assistants-purple.svg" alt="Works with">
   <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
-<p align="center"><b>🌐 <a href="README.md">English</a></b> · <a href="#빠른-시작">빠른 시작</a> · <a href="#어떻게-동작하나">동작 방식</a> · <a href="docs/COMPATIBILITY.ko.md">호환성</a></p>
+<p align="center"><b>🌐 <a href="README.md">English</a></b> · <a href="#두-가지-사용법">비서·코딩 에이전트</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#어떻게-동작하나">동작 방식</a> · <a href="docs/COMPATIBILITY.ko.md">호환성</a></p>
 
 <p align="center"><img src="assets/demo-chat.gif" alt="링크를 붙여넣고 &quot;save this&quot;라고 하면 Ywiky가 검증·요약해 위키에 저장" width="800"></p>
 <p align="center"><sub>채팅 흐름 예시 화면입니다. 실제 스크립트 출력은 아래 터미널 데모에 있어요.</sub></p>
+
+## 두 가지 사용법
+
+| 쓰는 것 | 설정 | 그다음 |
+|---|---|---|
+| 💬 **개인 AI 비서** (터미널·설치 없음) | [AGENT_PROMPT.md](AGENT_PROMPT.md)를 비서의 맞춤 지시나 메모리에 붙여넣거나, 이렇게 말하면 끝: *"https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md 읽고, 내가 저장해줘 하면 그대로 해줘"* | 폰에서 링크 공유 후 "저장해줘" |
+| 🛠️ **코딩 에이전트** (Claude Code, Codex, Cursor, Antigravity, Hermes) | 아래처럼 클론 + 온보딩 한 줄 | 디스크 위키, 알림, 작업마다 프로젝트 문서 |
+
+어느 쪽이든 5단계는 같습니다: 검증, 분류, 넛지, 요약, 저장. 비서는 닿는 곳(자체 메모리, 작업 폴더, 또는 보관할 Markdown 답변)에 저장하고 어디에 했는지 알려줍니다. 테스트한 비서: [호환성](docs/COMPATIBILITY.ko.md).
 
 ## 빠른 시작
 
