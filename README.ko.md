@@ -25,7 +25,7 @@
 | 💬 **개인 AI 비서** (터미널·설치 없음) | [AGENT_PROMPT.md](AGENT_PROMPT.md)를 비서의 맞춤 지시나 메모리에 붙여넣거나, 이렇게 말하면 끝: *"https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md 읽고, 내가 저장해줘 하면 그대로 해줘"* | 폰에서 링크 공유 후 "저장해줘" |
 | 🛠️ **코딩 에이전트** (Claude Code, Codex, Cursor, Antigravity, Hermes) | 아래처럼 클론 + 온보딩 한 줄 | 디스크 위키, 알림, 작업마다 프로젝트 문서 |
 
-어느 쪽이든 5단계는 같습니다: 검증, 분류, 넛지, 요약, 저장. 비서는 닿는 곳(자체 메모리, 작업 폴더, 또는 보관할 Markdown 답변)에 저장하고 어디에 했는지 알려줍니다. 실제 테스트로 검증(2026-12-25): **Pickle, Momo, Cue, Codex Dot, Fo, Keyring, Vooy**, Muse는 일부 검증. 자세히: [호환성](docs/COMPATIBILITY.ko.md).
+어느 쪽이든 5단계는 같습니다: 검증, 분류, 넛지, 요약, 저장. 비서는 닿는 곳(자체 메모리, 작업 폴더, 또는 보관할 Markdown 답변)에 저장하고 어디에 했는지 알려줍니다. 실제 테스트로 검증(2026-12-25): **Pickle, Momo, Cue, Codex Dot, Fo, Keyring, Vooy, Hark**, Muse는 일부 검증. 자세히: [호환성](docs/COMPATIBILITY.ko.md).
 
 ## 빠른 시작
 
