@@ -8,15 +8,23 @@ answers one question: did the code change after the docs last did?
   repo  CHANGELOG.md            detail, the source of truth for handoff
   wiki  <wiki_root>/projects/<project>.md   short hub: status, what's left
 
-Opt-in per repo: a repo with neither a CHANGELOG.md nor a wiki hub is skipped.
+By default a repo with neither a CHANGELOG.md nor a wiki hub is skipped.
+With `project_docs: all` in config (onboarding sets it), every git repo is
+tracked: a repo with no docs yet is flagged once it has fresh code changes,
+so the agent creates them.
 
 Usage:
   python3 scripts/project_check.py [--repo PATH] [--project NAME]
-  python3 scripts/project_check.py --hook      # Claude Code Stop hook
+  python3 scripts/project_check.py --hook [claude|codex|cursor|antigravity]
 
-Exit codes: 0 docs are current (or the repo is not tracked), 1 docs are
-behind (CLI), 2 docs are behind (hook mode: blocks the stop once and tells
-the agent what to update). Pure stdlib.
+Hook mode reads the agent's Stop event on stdin and, when docs are behind,
+asks the agent to keep going once in that agent's own format:
+  claude       exit 2, reason on stderr        (Claude Code Stop)
+  codex        {"decision": "block", ...}      (Codex Stop)
+  cursor       {"followup_message": ...}       (Cursor stop)
+  antigravity  {"decision": "continue", ...}   (Antigravity Stop)
+It never asks twice in a row. Exit codes outside hook mode: 0 docs are
+current (or the repo is not tracked), 1 docs are behind. Pure stdlib.
 """
 import argparse
 import json
@@ -24,11 +32,14 @@ import os
 import pathlib
 import subprocess
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ingest  # noqa: E402
 
 DOC_SUFFIXES = {".md", ".markdown", ".mdx", ".txt", ".rst"}
+HOOK_FORMATS = ("claude", "codex", "cursor", "antigravity")
+FRESH_SECONDS = 6 * 3600  # "all" mode: a repo with no docs is flagged only after recent code work
 
 
 def git(repo: pathlib.Path, *args: str) -> str:
@@ -94,7 +105,8 @@ def check(repo: pathlib.Path, project: str = "", config=None) -> list:
     project = project or repo.name
     changelog = find_changelog(repo)
     hub = hub_path(config, project)
-    if changelog is None and hub is None:
+    track_all = str(config.get("project_docs", "")).strip().lower() == "all"
+    if changelog is None and hub is None and not track_all:
         return []
 
     dirty = dirty_files(repo)
@@ -108,6 +120,11 @@ def check(repo: pathlib.Path, project: str = "", config=None) -> list:
         return []
 
     problems = []
+    if changelog is None and hub is None:
+        # Untracked repo in "all" mode: only nag after fresh code work, not for a read-only visit.
+        if not dirty_code and time.time() - code_time > FRESH_SECONDS:
+            return []
+        problems.append("CHANGELOG.md not found (create it: newest entry on top)")
     if changelog is not None:
         rel = changelog.relative_to(repo).as_posix()
         if dirty_code and rel not in dirty:
@@ -128,15 +145,59 @@ def message(project: str, problems: list) -> str:
     lines += [f"- {p}" for p in problems]
     lines.append("Before finishing: add this task to CHANGELOG.md (detail), then update the wiki hub's "
                  "status line, roadmap and recent work (summary only, no copied detail). "
-                 "See templates/project-hub.md.")
+                 f"Hub template: {TEMPLATE}. Full procedure: {SKILL} (section 'Project docs').")
     return "\n".join(lines)
+
+
+TEMPLATE = (pathlib.Path(__file__).resolve().parent.parent / "templates" / "project-hub.md").as_posix()
+SKILL = (pathlib.Path(__file__).resolve().parent.parent / "SKILL.md").as_posix()
+
+
+def hook_start(fmt: str, payload: dict):
+    """Return the folder to check, or None when this event must not ask again."""
+    if fmt in ("claude", "codex"):
+        if payload.get("stop_hook_active"):
+            return None
+        return payload.get("cwd")
+    if fmt == "cursor":
+        if payload.get("loop_count") or payload.get("status", "completed") != "completed":
+            return None
+        roots = payload.get("workspace_roots") or []
+        return roots[0] if roots else payload.get("cwd")
+    if fmt == "antigravity":
+        if payload.get("continuationActive") or payload.get("fullyIdle") is False:
+            return None
+        if payload.get("terminationReason") in ("USER_CANCELED", "ERROR"):
+            return None
+        roots = payload.get("workspacePaths") or []
+        return payload.get("cwd") or (roots[0] if roots else None)
+    return None
+
+
+def hook_reply(fmt: str, text) -> int:
+    """Answer the agent's Stop event. text=None lets it stop."""
+    if fmt == "claude":
+        if text:
+            print(text, file=sys.stderr)
+            return 2
+        return 0
+    if fmt == "codex":
+        if text:
+            print(json.dumps({"decision": "block", "reason": text}))
+        return 0
+    if fmt == "cursor":
+        print(json.dumps({"followup_message": text} if text else {}))
+        return 0
+    print(json.dumps({"decision": "continue", "reason": text} if text else {"decision": "stop"}))
+    return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Ywiky project docs check")
     parser.add_argument("--repo", default="", help="repo path (default: current directory)")
     parser.add_argument("--project", default="", help="wiki hub name (default: repo folder name)")
-    parser.add_argument("--hook", action="store_true", help="Claude Code Stop hook mode")
+    parser.add_argument("--hook", nargs="?", const="claude", choices=HOOK_FORMATS,
+                        help="Stop hook mode for an agent (default: claude)")
     args = parser.parse_args()
 
     start = args.repo or os.getcwd()
@@ -145,9 +206,21 @@ def main() -> int:
             payload = json.load(sys.stdin)
         except (ValueError, OSError):
             payload = {}
-        if payload.get("stop_hook_active"):
-            return 0  # already reminded once this turn; never loop
-        start = args.repo or payload.get("cwd") or start
+        if not isinstance(payload, dict):
+            payload = {}
+        hooked = hook_start(args.hook, payload)
+        if hooked is None and not args.repo and payload:
+            return hook_reply(args.hook, None)  # already asked once, or not a finished turn
+        start = args.repo or hooked or start
+        try:
+            repo = repo_root(pathlib.Path(start))
+            if repo is None:
+                return hook_reply(args.hook, None)
+            project = args.project or repo.name
+            problems = check(repo, project)
+        except Exception:  # a broken check must never trap the agent
+            return hook_reply(args.hook, None)
+        return hook_reply(args.hook, message(project, problems) if problems else None)
 
     repo = repo_root(pathlib.Path(start))
     if repo is None:
@@ -155,12 +228,8 @@ def main() -> int:
     project = args.project or repo.name
     problems = check(repo, project)
     if not problems:
-        if not args.hook:
-            print(f"✅ docs for '{project}' are current")
+        print(f"✅ docs for '{project}' are current")
         return 0
-    if args.hook:
-        print(message(project, problems), file=sys.stderr)
-        return 2
     print(message(project, problems))
     return 1
 

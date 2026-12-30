@@ -22,7 +22,7 @@
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
-cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시 4문항, 기존 설정이 있으면 그대로 유지
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시 5문항(코딩 에이전트 연결 포함), 기존 설정이 있으면 그대로 유지
 ```
 
 이제 채팅에 링크를 붙여넣고 **"저장해줘"** 라고 하면 됩니다. Codex, Cursor, Hermes를 쓴다면 아래 [에이전트별 설치 위치](#에이전트별-설치-위치)를 보세요.
@@ -34,7 +34,7 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 | 🔎 | **검증 (Verify)** | 링크 도착 즉시 확인 (HTTP 상태/리다이렉트). 광고와 진짜 유용한 정보를 분리. |
 | 🌐 | **기억 (Remember)** | 콘텐츠를 내 언어로 번역·요약해 위키에 요약 노트로 저장. |
 | 🔔 | **알림 (Nudge)** | 시급한 항목(보안/만료/리스크)은 로컬 알림 큐에 — 그리고 명절·생일·마감 전에 미리 알려줄지 제안. |
-| 📁 | **프로젝트 문서 유지** | 코딩 작업 뒤 저장소 `CHANGELOG.md`와 프로젝트별 위키 허브 한 장을 갱신합니다. Claude Code 훅이 문서가 코드보다 뒤처지면 끝내지 못하게 막습니다. |
+| 📁 | **프로젝트 문서 유지** | 코딩 작업 뒤 저장소 `CHANGELOG.md`와 프로젝트별 위키 허브 한 장을 갱신합니다. Claude Code·Codex·Cursor·Antigravity 훅이 문서가 뒤처지면 한 번 되돌려 고치게 합니다. |
 
 ### 예시
 
@@ -139,7 +139,13 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 python3 ~/.claude/skills/ywiky/scripts/project_check.py
 ```
 
-강제하려면 [templates/project-docs-rule.md](templates/project-docs-rule.md)의 규칙과 Claude Code Stop 훅을 넣으세요. 코드가 문서보다 나중에 바뀌었으면 한 번 종료를 막고 무엇을 고칠지 알려줍니다. `CHANGELOG.md`도 허브도 없는 저장소는 건너뜁니다.
+온보딩이 설치된 코딩 에이전트(Claude Code, Codex, Cursor, Antigravity)를 한 번에 연결합니다. 전역 규칙이 들어가서 어디서든 "문서까지 해줘"가 통하고, Stop 훅이 코드가 문서보다 나중에 바뀌었으면 한 번 되돌려 문서를 고치게 합니다. 모든 git 저장소가 대상이고, 문서가 없는 저장소는 첫 코드 변경 뒤에 만들어집니다. 이미 온보딩했다면:
+
+```bash
+python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents   # 되돌리기: scripts/install_agents.py --uninstall
+```
+
+Codex는 새 훅을 한 번 신뢰해야 합니다(`/hooks`). 자세한 내용과 수동 설정: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ### RAG (에이전트가 위키를 지식 채널로 활용)
 

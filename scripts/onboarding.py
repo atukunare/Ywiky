@@ -8,10 +8,14 @@ Questions:
   2. Input channels (any / specific list; default = current chat)
   3. Target language
   4. Alert channel (webhook/email optional; default = current chat)
+  5. Project docs: connect the coding agents found on this machine (Claude Code,
+     Codex, Cursor, Antigravity) so every task that changes code ends with its
+     CHANGELOG.md and wiki hub updated (install_agents.py does the work)
 
 Usage:
-    python3 scripts/onboarding.py           # fresh install: asks 4 questions
+    python3 scripts/onboarding.py           # fresh install: asks 5 questions
     python3 scripts/onboarding.py --force   # reconfigure: overwrite an existing config
+    python3 scripts/onboarding.py --agents  # only (re)connect coding agents
 
 If a config already exists (at $WIKI_AGENT_CONFIG, ~/.config/Ywiky/config.yaml,
 or the legacy ~/.config/wiki-knowledge-agent/config.yaml), onboarding keeps it
@@ -90,12 +94,36 @@ def existing_config():
     return None
 
 
+def connect_agents() -> None:
+    """Step 5: wire the project docs rule + Stop hook into detected coding agents."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import install_agents  # noqa: E402
+    found = install_agents.detected()
+    print("\nProject docs — after each coding task, agents update CHANGELOG.md and the wiki hub.")
+    if not found:
+        print("  No coding agents found yet (~/.claude, ~/.codex, ~/.cursor, ~/.gemini).")
+        print("  Install one, then run: python3 scripts/onboarding.py --agents")
+        return
+    names = ", ".join(install_agents.NAMES[a] for a in found)
+    answer = ask(f"Connect {names}? (adds a global rule + end-of-task check; backups kept) y/n", "y")
+    if answer.lower().startswith("n"):
+        print("  Skipped. Later: python3 scripts/onboarding.py --agents")
+        return
+    install_agents.run(found)
+    print("  Undo anytime: python3 scripts/install_agents.py --uninstall")
+
+
 def main() -> None:
-    force = "--force" in sys.argv[1:]
+    argv = sys.argv[1:]
+    force = "--force" in argv
     found = existing_config()
+    if "--agents" in argv:
+        connect_agents()
+        return
     if found and not force:
         print(f"✅ Existing Ywiky config kept: {found}")
         print("   Nothing was changed. To reconfigure, run: python3 scripts/onboarding.py --force")
+        print("   To connect coding agents for project docs: python3 scripts/onboarding.py --agents")
         return
 
     print("=" * 60)
@@ -129,6 +157,7 @@ def main() -> None:
         "wiki_root": wiki_root,
         "target_language": lang,
         "translate": True,
+        "project_docs": "all",  # every git repo: docs get created/updated after code changes
         "input": {
             "sources": sources,
             "default_channel": "current",  # onboarding default = this chat
@@ -162,6 +191,8 @@ def main() -> None:
     print(f"  default channel : current (this chat)")
     print(f"  target language : {lang}")
     print(f"  notify          : tier0=always | webhook={webhook or 'none'} | email={email or 'none'} | ntfy={ntfy or 'none'}")
+    connect_agents()
+
     print("\nTo change anything later, edit the config or ask your model:")
     print('  e.g. "알림 채널 추가해줘" → the model updates config.yaml.')
     print("To reconfigure: python3 scripts/onboarding.py --force")

@@ -22,7 +22,7 @@ Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summ
 
 ```bash
 git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
-cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 4 questions on a fresh install; an existing config is kept
+cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 5 questions on a fresh install (incl. connecting coding agents); an existing config is kept
 ```
 
 Then paste any link into chat and say **"save this"**. Using Codex, Cursor or Hermes? See [install per agent](#install-per-agent).
@@ -34,7 +34,7 @@ Then paste any link into chat and say **"save this"**. Using Codex, Cursor or He
 | 🔎 | **Verify** | Links are checked on arrival (HTTP status, redirects). Ads are separated from genuinely useful content. |
 | 🌐 | **Remember** | Content is translated & summarized into your language, then saved to your wiki as a distilled note. |
 | 🔔 | **Nudge** | Time-sensitive items (security, expiry, project risk) land in a local alert queue — plus it offers to remind you before holidays, birthdays, and deadlines. |
-| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. A Claude Code hook stops it from finishing while the docs lag the code. |
+| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. Stop hooks for Claude Code, Codex, Cursor and Antigravity send it back once while the docs lag the code. |
 
 
 ### Example
@@ -140,7 +140,13 @@ Each fact is written once: detail in the repo's `CHANGELOG.md`, a short status h
 python3 ~/.claude/skills/ywiky/scripts/project_check.py
 ```
 
-To enforce it, add the rule and the Claude Code Stop hook from [templates/project-docs-rule.md](templates/project-docs-rule.md). The hook blocks finishing once when code changed after the docs; repos with neither a `CHANGELOG.md` nor a hub are skipped.
+Onboarding connects every coding agent it finds (Claude Code, Codex, Cursor, Antigravity) in one step: a global rule so "update the docs" works anywhere, and a Stop hook that sends the agent back once when code changed after the docs. Every git repo is tracked; a repo with no docs yet gets them after its first code change. Already onboarded? Run:
+
+```bash
+python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents   # undo: scripts/install_agents.py --uninstall
+```
+
+Codex asks you to trust the new hook once (`/hooks`). Details and manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ### RAG (agents using the wiki as a knowledge channel)
 
