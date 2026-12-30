@@ -68,7 +68,7 @@ alert_on:
 2. **Input channels** → choose from known platforms (discord/slack/weixin/telegram/cli…) **or** "any"; if the user doesn't pick, default is **"current chat"** (`default_channel: current`). Content pasted into *other* channels is still judged and saved (never drop input because it arrived in the "wrong" channel).
 3. **Target language** → default user's native language (e.g. `ko`).
 4. **Alert channel** → if the user has a webhook/email, capture it; otherwise default is the **current chat** (the agent reports alerts in the same conversation). Alerts can be added later anytime: just ask the model "알림 채널 추가해줘" — the LLM updates the config.
-5. **Project docs** → connect the coding agents found on this machine (`scripts/install_agents.py`): a global rule in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, and a Stop hook in each agent's hooks file (Cursor: hook only). Sets `project_docs: all`.
+5. **Project docs** → connect the coding agents found on this machine (`scripts/install_agents.py`): a global rule in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, after showing the files. The Stop hook is opt-in: `scripts/install_agents.py --hooks`. Sets `project_docs: all`.
 6. Write `config.yaml` and print the summary. Already configured: `python3 scripts/onboarding.py --agents` runs step 5 alone.
 
 ## Ingest Workflow (when a message arrives)
@@ -155,7 +155,7 @@ Use when a task changed a project's code, or the user asks to update project doc
 
 Order: CHANGELOG → hub → README (if needed) → working log (if kept). Then run `python3 scripts/project_check.py` from the repo and do not report the task as done while it says docs are behind. Keep the hub short: when a 4th Recent entry arrives, drop the oldest from the hub. Secrets: paths only, never read or copy them.
 
-Onboarding makes this automatic (`scripts/install_agents.py`): a global rule for Claude Code, Codex and Antigravity, and a Stop hook (`project_check.py --hook <agent>`) for Claude Code, Codex, Cursor and Antigravity that sends the agent back once when code changed after the docs. With `project_docs: all`, a repo without docs is flagged after fresh code work, so create the CHANGELOG and hub. Manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
+Onboarding adds a global rule for Claude Code, Codex and Antigravity (`scripts/install_agents.py`); `--hooks` adds an opt-in Stop hook (`project_check.py --hook <agent>`) for Claude Code, Codex, Cursor and Antigravity that sends the agent back once when code changed after the docs. With `project_docs: all`, a repo without docs is flagged after fresh code work, so create the CHANGELOG and hub. Manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ## Project reporting (opt-in)
 

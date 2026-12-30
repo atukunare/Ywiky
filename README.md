@@ -43,7 +43,7 @@ Then paste any link into chat and say **"save this"**. Using Codex, Cursor, Anti
 | 🔎 | **Verify** | Links are checked on arrival (HTTP status, redirects). Ads are separated from genuinely useful content. |
 | 🌐 | **Remember** | Content is translated & summarized into your language, then saved to your wiki as a distilled note. |
 | 🔔 | **Nudge** | Time-sensitive items (security, expiry, project risk) land in a local alert queue — plus it offers to remind you before holidays, birthdays, and deadlines. |
-| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. Stop hooks for Claude Code, Codex, Cursor and Antigravity send it back once while the docs lag the code. |
+| 📁 | **Keep projects current** | After a coding task, the agent updates the repo's `CHANGELOG.md` and a one-page wiki hub per project. Onboarding adds the rule to Claude Code, Codex and Antigravity; an opt-in Stop hook can enforce it. |
 
 
 ### Example
@@ -150,13 +150,20 @@ Each fact is written once: detail in the repo's `CHANGELOG.md`, a short status h
 python3 ~/.claude/skills/ywiky/scripts/project_check.py
 ```
 
-Onboarding connects every coding agent it finds (Claude Code, Codex, Cursor, Antigravity) in one step: a global rule so "update the docs" works anywhere, and a Stop hook that sends the agent back once when code changed after the docs. Every git repo is tracked; a repo with no docs yet gets them after its first code change. Already onboarded? Run:
+Onboarding offers one step for the coding agents it finds: a short rule in each one's global instructions, so a task that changed code ends with the docs updated and "update the docs" works anywhere. It shows the files first, backs them up, and adds nothing that runs on its own.
+
+| What it changes | Claude Code | Codex | Antigravity | Cursor |
+|---|---|---|---|---|
+| Rule (default) | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.gemini/GEMINI.md` | paste into Settings > Rules |
+| Stop hook (`--hooks`, opt-in) | `~/.claude/settings.json` | `~/.codex/hooks.json` | `~/.gemini/config/hooks.json` | `~/.cursor/hooks.json` |
 
 ```bash
-python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents   # undo: scripts/install_agents.py --uninstall
+python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents     # rule only, after onboarding
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --hooks  # also enforce at the end of each task
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --uninstall
 ```
 
-Codex asks you to trust the new hook once (`/hooks`). Details and manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
+The hook runs the docs check when the agent is about to finish and, if code changed after the docs, sends it back once. Codex asks you to trust it once (`/hooks`). Manual setup: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ### RAG (agents using the wiki as a knowledge channel)
 

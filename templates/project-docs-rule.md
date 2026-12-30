@@ -29,7 +29,7 @@ Do not say the task is done while it reports docs behind.
 
 ## 2. The gate (Claude Code, Codex, Cursor, Antigravity) / 강제
 
-Easiest: `python3 scripts/onboarding.py --agents` (or `scripts/install_agents.py`) writes the rule and the hook for every agent it finds, with backups, and `--uninstall` removes them. 가장 쉬운 방법은 위 명령 한 줄입니다.
+Easiest: `python3 scripts/install_agents.py --hooks` writes the rule and the hook for every agent it finds, with backups; `--uninstall` removes them. Onboarding adds the rule only. 가장 쉬운 방법은 `install_agents.py --hooks` 한 줄이며, 온보딩은 규칙만 넣습니다.
 
 A Stop hook runs the check when the agent is about to finish. If code changed after the docs, it sends the agent back once with what to update. It never asks twice in a row.
 

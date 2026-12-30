@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Onboarding now lists every file the agent setup would change before asking, and the default answer is no.
+- Onboarding adds only the global rule now (shows the files first, backups kept); the Stop hook is opt-in via `install_agents.py --hooks`.
 - Verified assistants: Hark (Mode 3), Pally (Mode 2), Polsia (Mode 1) added to the compatibility table.
 - README: intro mentions project docs, install paths for Codex (`~/.agents/skills`) and Antigravity, config example and docs list updated.
 

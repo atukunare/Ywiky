@@ -43,7 +43,7 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 | 🔎 | **검증 (Verify)** | 링크 도착 즉시 확인 (HTTP 상태/리다이렉트). 광고와 진짜 유용한 정보를 분리. |
 | 🌐 | **기억 (Remember)** | 콘텐츠를 내 언어로 번역·요약해 위키에 요약 노트로 저장. |
 | 🔔 | **알림 (Nudge)** | 시급한 항목(보안/만료/리스크)은 로컬 알림 큐에 — 그리고 명절·생일·마감 전에 미리 알려줄지 제안. |
-| 📁 | **프로젝트 문서 유지** | 코딩 작업 뒤 저장소 `CHANGELOG.md`와 프로젝트별 위키 허브 한 장을 갱신합니다. Claude Code·Codex·Cursor·Antigravity 훅이 문서가 뒤처지면 한 번 되돌려 고치게 합니다. |
+| 📁 | **프로젝트 문서 유지** | 코딩 작업 뒤 저장소 `CHANGELOG.md`와 프로젝트별 위키 허브 한 장을 갱신합니다. 온보딩이 Claude Code·Codex·Antigravity에 규칙을 넣고, 선택형 Stop 훅으로 강제할 수도 있습니다. |
 
 ### 예시
 
@@ -149,13 +149,20 @@ python3 scripts/ingest.py --alerts --clear    # 보관
 python3 ~/.claude/skills/ywiky/scripts/project_check.py
 ```
 
-온보딩이 설치된 코딩 에이전트(Claude Code, Codex, Cursor, Antigravity)를 한 번에 연결합니다. 전역 규칙이 들어가서 어디서든 "문서까지 해줘"가 통하고, Stop 훅이 코드가 문서보다 나중에 바뀌었으면 한 번 되돌려 문서를 고치게 합니다. 모든 git 저장소가 대상이고, 문서가 없는 저장소는 첫 코드 변경 뒤에 만들어집니다. 이미 온보딩했다면:
+온보딩은 설치된 코딩 에이전트마다 전역 지시에 짧은 규칙을 넣을지 묻습니다. 코드를 바꾼 작업은 문서까지 고치고 끝내며, 어디서든 "문서까지 해줘"가 통합니다. 바뀔 파일을 먼저 보여주고 백업하며, 스스로 실행되는 것은 넣지 않습니다.
+
+| 바뀌는 것 | Claude Code | Codex | Antigravity | Cursor |
+|---|---|---|---|---|
+| 규칙 (기본) | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` | `~/.gemini/GEMINI.md` | 설정 > Rules에 붙여넣기 |
+| Stop 훅 (`--hooks`, 선택) | `~/.claude/settings.json` | `~/.codex/hooks.json` | `~/.gemini/config/hooks.json` | `~/.cursor/hooks.json` |
 
 ```bash
-python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents   # 되돌리기: scripts/install_agents.py --uninstall
+python3 ~/.claude/skills/ywiky/scripts/onboarding.py --agents     # 온보딩 뒤 규칙만
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --hooks  # 작업 끝마다 강제까지
+python3 ~/.claude/skills/ywiky/scripts/install_agents.py --uninstall
 ```
 
-Codex는 새 훅을 한 번 신뢰해야 합니다(`/hooks`). 자세한 내용과 수동 설정: [templates/project-docs-rule.md](templates/project-docs-rule.md).
+훅은 에이전트가 끝내려 할 때 문서 점검을 돌리고, 코드가 문서보다 나중에 바뀌었으면 한 번 되돌립니다. Codex는 처음 한 번 신뢰가 필요합니다(`/hooks`). 수동 설정: [templates/project-docs-rule.md](templates/project-docs-rule.md).
 
 ### RAG (에이전트가 위키를 지식 채널로 활용)
 

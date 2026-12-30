@@ -2,9 +2,10 @@
 """
 Ywiky — connect coding agents to the project docs check
 
-Sets up every coding agent found on this machine so that a task which
-changed code ends with its docs updated (CHANGELOG.md + wiki hub), and so
-that "update the docs" / "문서까지 해줘" works in any of them:
+Adds a short project-docs rule to the global instructions of every coding
+agent found on this machine, so a task which changed code ends with its docs
+updated (CHANGELOG.md + wiki hub) and "update the docs" / "문서까지 해줘"
+works in any of them. The Stop hook is opt-in (--hooks):
 
   agent        global rule (always loaded)    Stop hook (asks once at the end)
   Claude Code  ~/.claude/CLAUDE.md            ~/.claude/settings.json
@@ -17,7 +18,8 @@ backed up once (<file>.ywiky-backup) before the first change, the rule sits
 between ywiky markers, and running this again changes nothing.
 
 Usage:
-  python3 scripts/install_agents.py                    # all detected agents
+  python3 scripts/install_agents.py                    # rule for all detected agents
+  python3 scripts/install_agents.py --hooks            # rule + Stop hook
   python3 scripts/install_agents.py --agents claude,codex
   python3 scripts/install_agents.py --dry-run          # show what would change
   python3 scripts/install_agents.py --uninstall        # remove rules and hooks
@@ -202,8 +204,8 @@ def track_all() -> bool:
     return True
 
 
-def run(agents: list, install: bool = True, dry: bool = False, out=print) -> list:
-    """Install (or remove) rule + hook for each agent. Returns the changed files."""
+def run(agents: list, install: bool = True, dry: bool = False, out=print, hooks: bool = False) -> list:
+    """Install the rule (and, with hooks=True, the Stop hook) for each agent; uninstall removes both."""
     changed = []
     wiki = wiki_root_setting()
     block = rule_text(wiki) if install else None
@@ -220,7 +222,7 @@ def run(agents: list, install: bool = True, dry: bool = False, out=print) -> lis
             if rf is not None and set_rule(rf, block, dry):
                 changed.append(rf)
                 notes.append(f"rule {rf}")
-            if set_hook(agent, install, dry):
+            if (hooks or not install) and set_hook(agent, install, dry):
                 notes.append(f"stop hook {hook_file(agent)}")
                 changed.append(agent)
         except (ValueError, OSError) as exc:
@@ -231,14 +233,16 @@ def run(agents: list, install: bool = True, dry: bool = False, out=print) -> lis
         if install and agent == "codex" and notes and not dry:
             out("     Codex asks you to trust new hooks once: open Codex and run /hooks.")
         if install and agent == "cursor" and not dry:
-            out("     Cursor has no global rules file; the stop hook carries the instructions."
-                " Optional: paste the rule into Cursor Settings > Rules.")
+            out("     Cursor has no global rules file: paste the rule into Cursor Settings > Rules"
+                + (" (the stop hook already carries it)." if hooks else ", or use --hooks."))
     return changed
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Connect coding agents to Ywiky project docs")
     parser.add_argument("--agents", default="", help="comma list: claude,codex,cursor,antigravity (default: detected)")
+    parser.add_argument("--hooks", action="store_true",
+                        help="also add a Stop hook that sends the agent back once when docs lag the code")
     parser.add_argument("--uninstall", action="store_true", help="remove Ywiky rules and hooks")
     parser.add_argument("--dry-run", action="store_true", help="show changes without writing")
     args = parser.parse_args()
@@ -253,7 +257,9 @@ def main() -> int:
         print("No coding agents found (~/.claude, ~/.codex, ~/.cursor, ~/.gemini). Nothing to do.")
         return 0
     print(("Removing" if args.uninstall else "Connecting") + " Ywiky project docs: " + ", ".join(NAMES[a] for a in agents))
-    run(agents, install=not args.uninstall, dry=args.dry_run)
+    run(agents, install=not args.uninstall, dry=args.dry_run, hooks=args.hooks)
+    if not args.uninstall and not args.hooks:
+        print("Rule only. To also enforce it at the end of each task: add --hooks")
     return 0
 
 
