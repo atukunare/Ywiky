@@ -2,14 +2,14 @@
 
 **에이전트는 잊습니다. 위키는 잊지 않습니다.**
 
-채팅에 링크를 붙여넣고 "저장해줘" 한마디면 — Ywiky가 링크를 검증하고, 광고를 걸러내고, 내 언어로 요약해 에이전트가 나중에 찾아 쓸 수 있는 Markdown 위키에 정리합니다.
+채팅에 링크를 붙여넣고 "저장해줘" 한마디면 — Ywiky가 링크를 검증하고, 광고를 걸러내고, 내 언어로 요약해 에이전트가 나중에 찾아 쓸 수 있는 Markdown 위키에 정리합니다. 코딩 에이전트가 작업을 마치면 그 프로젝트의 CHANGELOG와 위키 페이지까지 갱신되게 합니다.
 
 <p align="center">
   <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Hermes-purple.svg" alt="Works with">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes-purple.svg" alt="Works with">
   <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
@@ -66,7 +66,8 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 |---------|-----------|------|
 | **Claude Code** | `~/.claude/skills/ywiky/` | 세션 시작 시 자동 인식 |
 | **Hermes** | `~/.hermes/profiles/<프로필>/skills/note-taking/ywiky/` | **다음 세션부터** 인식 |
-| **Codex CLI** | 스킬 폴더를 `~/.codex/`에 복사 + `AGENTS.md`에 규칙 추가 | Codex는 스킬 폴더를 자동 스캔하지 않을 수 있음 — AGENTS.md에서 참조 필요 |
+| **Codex CLI** | `~/.agents/skills/ywiky/` | 사용자 스킬 폴더 (예전 `~/.codex/skills`는 지원 종료 예정) |
+| **Antigravity** | `~/.agents/skills/ywiky/` (Codex와 공유) 또는 `~/.gemini/config/skills/ywiky/` | 도구 공용 스킬 폴더 |
 | **Cursor** | `~/.cursor/skills/ywiky/` (또는 프로젝트 `.cursor/rules`) | Cursor 버전별 스킬 폴더 경로 확인 |
 
 설치 폴더는 `SKILL.md`의 `name: ywiky`와 같은 소문자 `ywiky`여야 합니다(Agent Skills 표준: 폴더 이름 = 스킬 이름). 표시 이름은 **Ywiky** 그대로이고 설정 경로 `~/.config/Ywiky/config.yaml`도 바뀌지 않습니다.
@@ -74,11 +75,11 @@ cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 신규 설치 시
 ### 문제 해결 — "에이전트가 이 스킬 없다고 해요"
 
 - **Hermes / Claude Code / Cursor**: SKILL.md가 위 표의 올바른 스킬 폴더에 있는지 확인하세요. 스킬은 보통 **세션 시작 시** 스캔되므로 설치 후 **세션을 재시작**해야 합니다.
-- **Codex CLI**: 일부 버전은 스킬 폴더를 자동 스캔하지 않습니다. `AGENTS.md`에 규칙을 추가하세요:
+- **Codex CLI**: 예전 버전은 `~/.agents/skills`를 스캔하지 않습니다. `~/.codex/AGENTS.md`에 규칙을 추가하세요:
   ```markdown
   ## 위키 저장
   사용자가 링크/텍스트 저장을 요청하면
-  ~/.codex/skills/ywiky/SKILL.md 의 Ywiky 스킬을 사용한다.
+  ~/.agents/skills/ywiky/SKILL.md 의 Ywiky 스킬을 사용한다.
   ```
 - **그래도 못 찾으면?** 폴더 이름이 스킬 이름(`ywiky`, 소문자)과 일치하는지, `SKILL.md`가 폴더 바로 아래(중첩 없이) 있는지 확인하세요. 그 다음 온보딩 재실행(`python3 scripts/onboarding.py`) 후 `~/.config/Ywiky/config.yaml` 생성 여부를 확인하세요.
 - 스크립트는 에이전트가 찾지 못해도 터미널에서 직접 실행할 수 있습니다: `python3 scripts/ingest.py --verify <url>` — *분류/번역* 단계만 SKILL.md를 읽은 LLM이 필요합니다.
@@ -163,7 +164,7 @@ Codex는 새 훅을 한 번 신뢰해야 합니다(`/hooks`). 자세한 내용�
 | **Mode 2 — URL / 파일 지원** | raw URL을 가져오고 워크스페이스 파일을 읽고 쓸 수 있음. Python/셸 설치는 없음 | raw [AGENT_PROMPT.md](AGENT_PROMPT.md) 또는 [SKILL.md](SKILL.md) URL 로드 | 에이전트 워크스페이스/메모리 폴더에 요약 노트 저장 |
 | **Mode 3 — 전체 CLI + 로컬 스크립트** | `curl` + Python이 되는 셸 | 전체 [SKILL.md](SKILL.md) + `scripts/ingest.py` (`--verify`, `--save`, `--notify`, `--alerts`) | `wiki_root/knowledge/inbox/` 아래 노트 + 로컬 알림 큐 |
 
-바로 쓰는 raw 진입 URL (브랜치 규칙: 아래 URL은 `main` 기준이며, 아직 머지되지 않은 브랜치에서는 `main` 대신 브랜치 이름을 넣으세요 — 예: `feat/universal-agent-prompt`):
+바로 쓰는 raw 진입 URL:
 
 - `AGENT_PROMPT.md` — Mode 1/2 진입점: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
 - `SKILL.md` — Mode 2/3 진입점: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
@@ -186,6 +187,7 @@ Codex는 새 훅을 한 번 신뢰해야 합니다(`/hooks`). 자세한 내용�
 wiki_root: "~/wiki"
 target_language: "ko"
 translate: true
+project_docs: "all"          # 모든 git 저장소: 코드 변경 뒤 문서 생성·갱신
 input:
   sources: ["any"]            # 또는 ["discord", "slack", ...]
   default_channel: "current"
@@ -207,6 +209,8 @@ alert_on:
 - [AGENT_PROMPT.md](AGENT_PROMPT.md) — 셸·로컬 파일 접근이 없는 에이전트용 5단계 프롬프트 (시스템 프롬프트·사용자 지침·메모리에 붙여넣기)
 - [references/ad-detection.md](references/ad-detection.md) — 광고 vs 유용 정보 판별 가이드 (실전 예시)
 - [templates/config.example.yaml](templates/config.example.yaml) — 전체 설정 레퍼런스
+- [templates/project-hub.md](templates/project-hub.md) · [templates/project-docs-rule.md](templates/project-docs-rule.md) — 프로젝트 허브 템플릿, 문서 규칙, 에이전트별 훅
+- [CHANGELOG.md](CHANGELOG.md) — 릴리스 기록
 - [README.md](README.md) — English
 
 ## 커뮤니티

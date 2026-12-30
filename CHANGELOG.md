@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- README: intro mentions project docs, install paths for Codex (`~/.agents/skills`) and Antigravity, config example and docs list updated.
+
 ## v1.1.0 — 2026-12-30
 - Onboarding connects coding agents in one step: new `scripts/install_agents.py` writes a global project-docs rule (Claude Code `~/.claude/CLAUDE.md`, Codex `~/.codex/AGENTS.md`, Antigravity `~/.gemini/GEMINI.md`) and a Stop hook (Claude Code, Codex, Cursor, Antigravity). Backups, idempotent, `--uninstall`, `--dry-run`. `onboarding.py --agents` runs it alone.
 - `project_check.py --hook <agent>` answers each agent's Stop event in its own format and never asks twice in a row.

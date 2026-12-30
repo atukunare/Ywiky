@@ -9,6 +9,10 @@ target_language: "ko"
 # Whether to translate foreign content (false = keep original + summarize in target language)
 translate: true
 
+# Project docs: "all" = every git repo is checked after code changes (a repo without docs
+# gets CHANGELOG.md + wiki hub created). Leave unset to check only repos that already have them.
+project_docs: "all"
+
 # ---- Input ----
 input:
   # "any" = every channel/CLI. Or list specific platforms, e.g. ["discord", "slack"].

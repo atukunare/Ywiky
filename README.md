@@ -2,14 +2,14 @@
 
 **Your AI forgets. A wiki doesn't.**
 
-Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later.
+Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later. When your coding agents finish a task, it makes sure the project's CHANGELOG and wiki page are updated too.
 
 <p align="center">
   <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Hermes-purple.svg" alt="Works with">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Hermes-purple.svg" alt="Works with">
   <a href="https://github.com/heilcheng/awesome-agent-skills"><img src="https://awesome.re/mentioned-badge.svg" alt="Mentioned in Awesome Agent Skills"></a>
 </p>
 
@@ -25,7 +25,7 @@ git clone https://github.com/atukunare/Ywiky.git ~/.claude/skills/ywiky
 cd ~/.claude/skills/ywiky && python3 scripts/onboarding.py   # 5 questions on a fresh install (incl. connecting coding agents); an existing config is kept
 ```
 
-Then paste any link into chat and say **"save this"**. Using Codex, Cursor or Hermes? See [install per agent](#install-per-agent).
+Then paste any link into chat and say **"save this"**. Using Codex, Cursor, Antigravity or Hermes? See [install per agent](#install-per-agent).
 
 ## How it works
 
@@ -67,7 +67,8 @@ The save never waits on the feedback — the note is stored instantly, the offer
 |-------|------------------|-------|
 | **Claude Code** | `~/.claude/skills/ywiky/` | Auto-detected on session start |
 | **Hermes** | `~/.hermes/profiles/<profile>/skills/note-taking/ywiky/` | Recognized from the *next* session |
-| **Codex CLI** | Add a rule to your `AGENTS.md` pointing at the skill, plus copy the folder under `~/.codex/` | Codex may not auto-scan skill folders — reference it in AGENTS.md |
+| **Codex CLI** | `~/.agents/skills/ywiky/` | User skills folder (the older `~/.codex/skills` is deprecated) |
+| **Antigravity** | `~/.agents/skills/ywiky/` (shared with Codex) or `~/.gemini/config/skills/ywiky/` | Cross-tool skills folder |
 | **Cursor** | `~/.cursor/skills/ywiky/` (or project `.cursor/rules`) | Check your Cursor version's skill folder path |
 
 The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.md` (Agent Skills spec: the folder name must equal the skill name). **Ywiky** stays the display name, and the config path `~/.config/Ywiky/config.yaml` is unchanged.
@@ -75,10 +76,10 @@ The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.m
 ### Troubleshooting — "the agent says it doesn't have this skill"
 
 - **Hermes / Claude Code / Cursor**: verify the SKILL.md is inside the correct skills folder (paths above). Skills are usually scanned at session start — **restart the session** after installing.
-- **Codex CLI**: it does not auto-scan skill folders in all versions. Add a line to `AGENTS.md`:
+- **Codex CLI**: older versions don't scan `~/.agents/skills`. Add a line to `~/.codex/AGENTS.md`:
   ```markdown
   ## Wiki saves
-  Use the Ywiky skill at ~/.codex/skills/ywiky/SKILL.md
+  Use the Ywiky skill at ~/.agents/skills/ywiky/SKILL.md
   when the user asks to save/archive a link or text.
   ```
 - **Still not found?** Check the folder name matches the skill name (`ywiky`, lowercase), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
@@ -164,7 +165,7 @@ Pick the tier that matches the tools the agent actually has — not the brand na
 | **Mode 2 — URL / File-capable** | Can fetch raw URLs and read/write workspace files; no Python/shell install | Load the raw [AGENT_PROMPT.md](AGENT_PROMPT.md) or [SKILL.md](SKILL.md) URL | Distilled note saved in the agent's workspace or memory folder |
 | **Mode 3 — Full CLI + Local scripts** | Shell with `curl` + Python | Full [SKILL.md](SKILL.md) + `scripts/ingest.py` (`--verify`, `--save`, `--notify`, `--alerts`) | Note under `wiki_root/knowledge/inbox/` + local alert queue |
 
-Direct raw entry URLs (branch convention: these use `main`; on an unmerged branch swap `main` for the branch name, e.g. `feat/universal-agent-prompt`):
+Direct raw entry URLs:
 
 - `AGENT_PROMPT.md` — Mode 1/2 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md
 - `SKILL.md` — Mode 2/3 entry: https://raw.githubusercontent.com/atukunare/Ywiky/main/SKILL.md
@@ -187,6 +188,7 @@ Full reference: [`templates/config.example.yaml`](templates/config.example.yaml)
 wiki_root: "~/wiki"
 target_language: "ko"
 translate: true
+project_docs: "all"          # every git repo gets docs after code changes
 input:
   sources: ["any"]            # or ["discord", "slack", ...]
   default_channel: "current"
@@ -208,6 +210,8 @@ alert_on:
 - [AGENT_PROMPT.md](AGENT_PROMPT.md) — portable 5-step prompt for agents without shell or local file access (paste into system prompt / custom instructions / memory)
 - [references/ad-detection.md](references/ad-detection.md) — ad-vs-useful classification guide with worked examples
 - [templates/config.example.yaml](templates/config.example.yaml) — full config reference
+- [templates/project-hub.md](templates/project-hub.md) · [templates/project-docs-rule.md](templates/project-docs-rule.md) — project hub template, docs rule and per-agent hooks
+- [CHANGELOG.md](CHANGELOG.md) — release history
 
 ## Community
 
