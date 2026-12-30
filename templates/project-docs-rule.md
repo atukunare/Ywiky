@@ -27,31 +27,25 @@ Do not say the task is done while it reports docs behind.
 그다음 python3 ~/.claude/skills/ywiky/scripts/project_check.py 를 실행하고, 문서가 뒤처졌다고 나오면 완료라고 말하지 마세요.
 ```
 
-## 2. The gate (Claude Code) / 강제 (Claude Code)
+## 2. The gate (Claude Code, Codex, Cursor, Antigravity) / 강제
 
-A Stop hook runs the check whenever Claude Code is about to finish. If code changed after the docs, it blocks the stop once and tells the agent what to update. It never loops, and repos with neither a `CHANGELOG.md` nor a wiki hub are skipped.
+Easiest: `python3 scripts/onboarding.py --agents` (or `scripts/install_agents.py`) writes the rule and the hook for every agent it finds, with backups, and `--uninstall` removes them. 가장 쉬운 방법은 위 명령 한 줄입니다.
 
-Add to `~/.claude/settings.json`:
+A Stop hook runs the check when the agent is about to finish. If code changed after the docs, it sends the agent back once with what to update. It never asks twice in a row.
 
-```json
-{
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          { "type": "command", "command": "python3 ~/.claude/skills/ywiky/scripts/project_check.py --hook" }
-        ]
-      }
-    ]
-  }
-}
-```
+| Agent | Hook file | Entry |
+| --- | --- | --- |
+| Claude Code | `~/.claude/settings.json` | `"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "python3 <skill>/scripts/project_check.py --hook claude"}]}]}` |
+| Codex | `~/.codex/hooks.json` | `{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "python3 <skill>/scripts/project_check.py --hook codex"}]}]}}`, then trust it once in `/hooks` |
+| Cursor | `~/.cursor/hooks.json` | `{"version": 1, "hooks": {"stop": [{"command": "python3 <skill>/scripts/project_check.py --hook cursor"}]}}` |
+| Antigravity | `~/.gemini/config/hooks.json` | `{"ywiky-project-docs": {"Stop": [{"type": "command", "command": "python3 <skill>/scripts/project_check.py --hook antigravity"}]}}` |
 
-Codex, Cursor, and Hermes have no equivalent gate in every version: use the rule above, which ends with the same check command.
+Global rule files: `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md` (Antigravity). Cursor keeps global rules in Settings > Rules; its hook message carries the same instructions. Hermes and other agents: use the rule above.
 
 ## What the check compares / 점검 기준
 
 - Code = any non-Markdown file. Docs = `.md` and other text docs.
+- With `project_docs: all` (set by onboarding), a repo with neither file is flagged after fresh code work (uncommitted code, or a code commit in the last 6 hours), so the agent creates both. Without it, such repos are skipped.
 - `CHANGELOG.md` is behind when code has uncommitted changes and it does not, or when the newest code commit is newer than the newest changelog commit.
 - The wiki hub is behind when its file is older than the latest code change, or missing.
 - The working log in `reports/` is not gated; it follows the rule only.
