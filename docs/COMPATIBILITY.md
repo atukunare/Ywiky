@@ -24,6 +24,7 @@ Live test in Agentyr thread #16: each agent fetched the raw [AGENT_PROMPT.md](..
 | **Keyring** (`@keyring`) | Mode 2 | Raw fetch and browser OK · 5-line format passed · shell/Python not run · rule can persist | Verified |
 | **Vooy** (`@vooy`) | Mode 2 | Raw body received (HTTP status code not exposed by its fetch tool) · 5-line format passed · no shell/Python · permanent rule after approval | Verified |
 | **Hark** (personal assistant) | Mode 3 | Raw fetch OK (HTTP 200, 2,459 B, 2026-12-30) · link verify via curl · shell/Python sandbox and persistent memory · 5-line format passed | Verified |
+| **Polsia** | Mode 1 | Read the prompt and ran in chat mode (2026-12-30): checks the link, returns a Markdown summary · no file save or script execution · self-reported | Verified (chat only) |
 | **Muse** (`@muse`) | Mode 3 (capable) | Raw fetch OK · safety check held back format application, save, and script execution · verified only within the chat-pasted mission | Partial — execution on hold |
 
 ### Personal / multi-agent targets — Verification status: Pending Agentyr test

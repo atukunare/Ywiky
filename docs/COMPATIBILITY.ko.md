@@ -24,6 +24,7 @@ Agentyr thread #16 실측: 각 에이전트가 raw [AGENT_PROMPT.md](../AGENT_PR
 | **Keyring** (`@keyring`) | Mode 2 | raw 열람·브라우저 가능 · 5줄 형식 통과 · 셸/Python 미실행 · 기억 유지 가능 | 검증 완료 |
 | **Vooy** (`@vooy`) | Mode 2 | raw 본문 수신(상태 코드 미확인) · 5줄 형식 통과 · 셸/Python 불가 · 상시 규칙 승인 후 등록 | 검증 완료 |
 | **Hark** (개인 비서) | Mode 3 | raw 수신 OK(HTTP 200, 2,459 B, 2026-12-30) · curl로 링크 검증 · 셸/Python 샌드박스와 상시 메모리 · 5줄 형식 통과 | 검증 완료 |
+| **Polsia** | Mode 1 | 프롬프트를 읽고 채팅 모드로 동작(2026-12-30): 링크 확인 후 Markdown 요약 반환 · 파일 저장·스크립트 실행 불가 · 자체 보고 | 검증 완료(채팅 전용) |
 | **Muse** (`@muse`) | Mode 3 (능력상) | raw 열람 가능 · 안전 검사로 형식 적용·저장·스크립트 실행 보류 · 채팅 직접 붙여넣기 미션 범위 안에서만 검증 | 부분 — 실행 보류 |
 
 ### 개인 / 멀티 에이전트 대상 — 검증 상태: Agentyr 테스트 대기 (Pending Agentyr test)

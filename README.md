@@ -25,7 +25,7 @@ Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summ
 | 💬 **A personal AI assistant** (no terminal, no install) | Paste [AGENT_PROMPT.md](AGENT_PROMPT.md) into its custom instructions or memory, or just tell it: *"Read https://raw.githubusercontent.com/atukunare/Ywiky/main/AGENT_PROMPT.md and follow it when I say save this."* | Share a link from your phone, say "save this" |
 | 🛠️ **A coding agent** (Claude Code, Codex, Cursor, Antigravity, Hermes) | Clone + one onboarding command, below | Full wiki on disk, alerts, project docs after every task |
 
-Same 5 steps either way: verify, classify, nudge, distill, save. The assistant saves into whatever it can reach (its memory, a workspace folder, or a Markdown reply you keep) and says which. Verified in live tests (2026-12-25): **Pickle, Momo, Cue, Codex Dot, Fo, Keyring, Vooy, Hark**, with Muse partly verified. Details: [Compatibility](docs/COMPATIBILITY.md).
+Same 5 steps either way: verify, classify, nudge, distill, save. The assistant saves into whatever it can reach (its memory, a workspace folder, or a Markdown reply you keep) and says which. Verified in live tests (2026-12-25): **Pickle, Momo, Cue, Codex Dot, Fo, Keyring, Vooy, Hark, Polsia**, with Muse partly verified. Details: [Compatibility](docs/COMPATIBILITY.md).
 
 ## Quickstart (coding agents)
 
