@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Onboarding now lists every file the agent setup would change before asking, and the default answer is no.
+- Verified assistants: Hark (Mode 3), Pally (Mode 2), Polsia (Mode 1) added to the compatibility table.
 - README: intro mentions project docs, install paths for Codex (`~/.agents/skills`) and Antigravity, config example and docs list updated.
 
 ## v1.1.0 — 2026-12-30

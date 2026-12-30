@@ -105,7 +105,10 @@ def connect_agents() -> None:
         print("  Install one, then run: python3 scripts/onboarding.py --agents")
         return
     names = ", ".join(install_agents.NAMES[a] for a in found)
-    answer = ask(f"Connect {names}? (adds a global rule + end-of-task check; backups kept) y/n", "y")
+    print("  This edits your agents' global settings. Files that would change:")
+    install_agents.run(found, dry=True, out=lambda line: print("  " + line))
+    print("  Each file is backed up first; your own rules and hooks are kept.")
+    answer = ask(f"Connect {names}? y/n", "n")
     if answer.lower().startswith("n"):
         print("  Skipped. Later: python3 scripts/onboarding.py --agents")
         return

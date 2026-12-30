@@ -170,6 +170,12 @@ def set_hook(agent: str, install: bool, dry: bool) -> bool:
     return write(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n", dry)
 
 
+def hook_file(agent: str) -> pathlib.Path:
+    return {"claude": agent_dir("claude") / "settings.json", "codex": agent_dir("codex") / "hooks.json",
+            "cursor": agent_dir("cursor") / "hooks.json",
+            "antigravity": agent_dir("antigravity") / "config" / "hooks.json"}[agent]
+
+
 def rule_file(agent: str):
     return {"claude": agent_dir("claude") / "CLAUDE.md",
             "codex": agent_dir("codex") / "AGENTS.md",
@@ -201,6 +207,8 @@ def run(agents: list, install: bool = True, dry: bool = False, out=print) -> lis
     changed = []
     wiki = wiki_root_setting()
     block = rule_text(wiki) if install else None
+    if install and dry:
+        out(f"  · config: project_docs: all would be added if missing; wiki folder {wiki}/projects")
     if install and not dry:
         (pathlib.Path(wiki) / "projects").mkdir(parents=True, exist_ok=True)
         if track_all():
@@ -213,16 +221,16 @@ def run(agents: list, install: bool = True, dry: bool = False, out=print) -> lis
                 changed.append(rf)
                 notes.append(f"rule {rf}")
             if set_hook(agent, install, dry):
-                notes.append("stop hook")
+                notes.append(f"stop hook {hook_file(agent)}")
                 changed.append(agent)
         except (ValueError, OSError) as exc:
             out(f"  ⚠️  {NAMES[agent]}: skipped ({exc})")
             continue
         verb = "would update" if dry else ("set up" if install else "removed")
         out(f"  {'✅' if notes else '·'} {NAMES[agent]}: {verb + ' ' + ', '.join(notes) if notes else 'already up to date'}")
-        if install and agent == "codex" and notes:
+        if install and agent == "codex" and notes and not dry:
             out("     Codex asks you to trust new hooks once: open Codex and run /hooks.")
-        if install and agent == "cursor":
+        if install and agent == "cursor" and not dry:
             out("     Cursor has no global rules file; the stop hook carries the instructions."
                 " Optional: paste the rule into Cursor Settings > Rules.")
     return changed
